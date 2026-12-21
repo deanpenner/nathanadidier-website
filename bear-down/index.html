@@ -7,11 +7,11 @@
 <meta name="claude:search" content="A retro 8-bit football running game in the style of Tecmo Bowl. You play a Chicago Bears ball carrier who must reach the end zone in four downs against each opponent on the Bears' real schedule, with difficulty set by each team's NFL ranking. Beat every game to unlock a Super Bowl against a golden boss team. Keyboard controls: arrows to run, A to sprint, S to spin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--deep:#060d1a;--navy:#0B162A;--line:#1c2c4a;--orange:#C83803;--hot:#ff6a2b;--ink:#f4efe4;--mute:#9fb0c8;--gold:#E8B923;--win:#5fd068}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(120% 80% at 50% 0,#13254a 0,var(--deep) 60%);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0,#13254a 0,var(--deep) 60%);color:var(--ink);font:12px/1.6 "Press Start 2P",ui-monospace,monospace;overflow-x:clip;min-height:100vh}
 .px{font-family:"Press Start 2P",ui-monospace,monospace;letter-spacing:0}
 button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -40,7 +40,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 32px}
   </div>
 
 <style>
-.keys{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin:14px 0 2px;color:var(--mute);font-size:14px}
+.keys{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin:14px 0 2px;color:var(--mute);font-size:10px}
 .keys span{display:inline-flex;align-items:center;gap:6px}
 kbd{font:11px "Press Start 2P",monospace;background:#1b2a47;color:var(--ink);border:1px solid #2d416a;border-bottom-width:3px;border-radius:5px;padding:5px 7px}
 </style>
@@ -54,7 +54,7 @@ kbd{font:11px "Press Start 2P",monospace;background:#1b2a47;color:var(--ink);bor
 </div>
 
 <style>
-.foot{color:var(--mute);font-size:13px;text-align:center;margin:14px 0 0}
+.foot{color:var(--mute);font-size:9px;line-height:1.8;text-align:center;margin:14px 0 0}
 .foot a{color:var(--mute)}
 /* overlay screens */
 #ui{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:1.6cqw;padding:4cqw 5cqw;background:rgba(6,13,26,.9);text-align:center;font-size:clamp(8px,1.5cqw,13px);line-height:1.7}
@@ -88,8 +88,8 @@ kbd{font:11px "Press Start 2P",monospace;background:#1b2a47;color:var(--ink);bor
 .card{width:100%;max-width:640px;background:#0f1c35;border:2px solid #2d416a;border-radius:8px;padding:2.2cqw 2.6cqw;display:grid;gap:1cqw}
 .vs{display:flex;align-items:center;justify-content:center;gap:2cqw;flex-wrap:wrap;font-size:clamp(10px,2.2cqw,20px);color:#fff}
 .chip{display:inline-block;padding:.8cqw 1.2cqw;border-radius:4px;border:2px solid #000;box-shadow:2px 2px 0 #000;font-size:clamp(9px,1.8cqw,16px)}
-.info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5cqw 2cqw;text-align:left;font:clamp(11px,1.6cqw,15px)/1.45 Inter,system-ui,sans-serif;color:var(--ink)}
-.info dt{color:var(--mute);font-weight:600}
+.info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5cqw 2cqw;text-align:left;font:clamp(8px,1.25cqw,12px)/2 "Press Start 2P",ui-monospace,monospace;color:var(--ink)}
+.info dt{color:var(--mute)}
 .info dd{margin:0}
 .w{color:var(--win)}.l{color:#ff7d6b}
 </style>
