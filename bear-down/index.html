@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bear Down Run</title>
+<meta name="claude:search" content="A retro 8-bit football running game in the style of Tecmo Bowl. You play a Chicago Bears ball carrier who must reach the end zone in four downs against each opponent on the Bears' real schedule, with difficulty set by each team's NFL ranking. Beat every game to unlock a Super Bowl against a golden boss team. Keyboard controls: arrows to run, A to sprint, S to spin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--deep:#060d1a;--navy:#0B162A;--line:#1c2c4a;--orange:#C83803;--hot:#ff6a2b;--ink:#f4efe4;--mute:#9fb0c8;--gold:#E8B923;--win:#5fd068}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0,#13254a 0,var(--deep) 60%);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.px{font-family:"Press Start 2P",ui-monospace,monospace;letter-spacing:0}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:18px 16px 32px}
+.cab{background:var(--navy);border:2px solid var(--line);border-radius:18px;padding:14px 14px 16px;box-shadow:0 18px 50px #0009,inset 0 0 0 1px #ffffff0d}
+.marq{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--orange);color:#fff;border-radius:10px 10px 4px 4px;padding:12px 16px;margin-bottom:12px}
+.marq h1{margin:0;font-size:clamp(15px,3.2vw,26px);line-height:1.1;text-shadow:3px 3px 0 #0B162A}
+.marq p{margin:0;font-size:clamp(9px,1.3vw,11px);line-height:1.6;opacity:.95}
+#scr{position:relative;aspect-ratio:16/9;width:100%;background:#000;border-radius:6px;overflow:hidden;container-type:inline-size;outline:4px solid #000}
+#cv{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+</style>
+<main>
+<div class="cab">
+  <div class="marq">
+    <h1 class="px">BEAR DOWN RUN</h1>
+    <p class="px" id="marq-sub">Loading season…</p>
+  </div>
+  <div id="scr">
+    <canvas id="cv" width="320" height="180" aria-label="Game field"></canvas>
+    <div id="ui" class="px"><p>Loading…</p></div>
+  </div>
+
+<style>
+.keys{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin:14px 0 2px;color:var(--mute);font-size:14px}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+kbd{font:11px "Press Start 2P",monospace;background:#1b2a47;color:var(--ink);border:1px solid #2d416a;border-bottom-width:3px;border-radius:5px;padding:5px 7px}
+</style>
+  <div class="keys">
+    <span><kbd>← ↑ → ↓</kbd> run</span>
+    <span><kbd>A</kbd> sprint</span>
+    <span><kbd>S</kbd> spin</span>
+    <span><kbd>Esc</kbd> pause / back</span>
+    <span><kbd>Enter</kbd> select</span>
+  </div>
+</div>
+
+<style>
+.foot{color:var(--mute);font-size:13px;text-align:center;margin:14px 0 0}
+.foot a{color:var(--mute)}
+/* overlay screens */
+#ui{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:1.6cqw;padding:4cqw 5cqw;background:rgba(6,13,26,.9);text-align:center;font-size:clamp(8px,1.5cqw,13px);line-height:1.7}
+#ui[hidden]{display:none}
+#ui h2{margin:0;font-size:clamp(13px,3.4cqw,30px);line-height:1.25;color:#fff;text-shadow:3px 3px 0 var(--orange)}
+#ui h2.gold{text-shadow:3px 3px 0 #7a5a00;color:var(--gold)}
+#ui p{margin:0;color:var(--mute)}
+#ui .big{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:1.4cqw;justify-content:center;margin-top:.6cqw}
+.b{background:#14233f;border:2px solid #2d416a;border-radius:6px;padding:1.2cqw 2cqw;font-size:clamp(8px,1.5cqw,13px);line-height:1.4}
+.b.go{background:var(--orange);border-color:var(--hot);color:#fff}
+.b:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.b:hover{border-color:var(--hot)}
+.b.small{font-size:clamp(7px,1.15cqw,10px);padding:.9cqw 1.4cqw;opacity:.85}
+/* game list */
+.list{width:100%;max-width:880px;display:grid;gap:.6cqw;text-align:left}
+.row{display:grid;grid-template-columns:4.5em minmax(0,1fr) 7em 6em 4.5em;align-items:center;gap:1cqw;width:100%;background:#0f1c35;border:2px solid #1f3157;border-radius:6px;padding:.9cqw 1.4cqw;font-size:clamp(7px,1.3cqw,12px);text-align:left}
+.row:hover{border-color:var(--hot)}
+.row .wk{color:var(--mute);white-space:nowrap}
+.row .res{color:var(--mute)}
+.row .st{text-align:right}
+.row.done .st{color:var(--win)}
+.row.bye{opacity:.45;cursor:default}
+.row.sb{border-color:#7a5a00;background:#231a05}
+.row.sb .opp{color:var(--gold)}
+.row:disabled{cursor:not-allowed}
+.balls{color:#c9773b;white-space:nowrap}
+.balls.gold{color:var(--gold)}
+@container (max-width:560px){.row{grid-template-columns:auto minmax(0,1fr) 4.5em}.row .res,.row .balls{display:none}}
+/* game card */
+.card{width:100%;max-width:640px;background:#0f1c35;border:2px solid #2d416a;border-radius:8px;padding:2.2cqw 2.6cqw;display:grid;gap:1cqw}
+.vs{display:flex;align-items:center;justify-content:center;gap:2cqw;flex-wrap:wrap;font-size:clamp(10px,2.2cqw,20px);color:#fff}
+.chip{display:inline-block;padding:.8cqw 1.2cqw;border-radius:4px;border:2px solid #000;box-shadow:2px 2px 0 #000;font-size:clamp(9px,1.8cqw,16px)}
+.info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5cqw 2cqw;text-align:left;font:clamp(11px,1.6cqw,15px)/1.45 Inter,system-ui,sans-serif;color:var(--ink)}
+.info dt{color:var(--mute);font-weight:600}
+.info dd{margin:0}
+.w{color:var(--win)}.l{color:#ff7d6b}
+</style>
+<p class="foot" id="foot">Schedule, results and standings from ESPN.</p>
+</main>
+
+<script type="application/json" id="snapshot">{"updated":"2026-12-19T21:07Z","season":2026,"team":"CHI","bye":10,"superBowl":{"name":"Super Bowl LXI","date":"2027-02-14T23:30Z","venue":"SoFi Stadium","city":"Inglewood, CA"},"ranksAsOf":"2026-12-19","games":[{"week":1,"date":"2026-09-13T17:00Z","timeTBD":false,"opp":"CAR","home":false,"neutral":false,"venue":"Bank of America Stadium","city":"Charlotte, NC","final":true,"us":59,"them":37},{"week":2,"date":"2026-09-20T17:00Z","timeTBD":false,"opp":"MIN","home":true,"neutral":false,"venue":"Soldier Field","city":"Chicago, IL","final":true,"us":3,"them":9},{"week":3,"date":"2026-09-29T00:15Z","timeTBD":false,"opp":"PHI","home":true,"neutral":false,"venue":"Soldier Field","city":"Chicago, IL","final":true,"us":27,"them":7},{"week":4,"date":"2026-10-04T17:00Z","timeTBD":false,"opp":"NYJ","home":true,"neutral":false,"venue":"Soldier Field","city":"Chicago, IL","final":true,"us":23,"them":12},{"week":5,"date":"2026-10-11T17:00Z","timeTBD":false,"opp":"GB","home":false,"neutral":false,"venue":"Lambeau Field","city":"Green Bay, WI","final":true,"us":7,"them":31},{"week":6,"date":"2026-10-18T17:00Z","timeTBD":false,"opp":"ATL","home":false,"neutral":false,"venue":"Mercedes-Benz Stadium","city":"Atlanta, GA","final":true,"us":31,"them":23},{"week":7,"date":"2026-10-23T00:15Z","timeTBD":false,"opp":"NE","home":true,"neutral":false,"venue":"Soldier Field","city":"Chicago, IL","final":true,"us":30,"them":24},{"week":8,"date":"2026-11-03T01:15Z","timeTBD":false,"opp":"SEA","home":false,"neutral":false,"venue":"Lumen Field","city":"Seattle, WA","final":true,"us":34,"them":17},{"week":9,"date":"2026-11-09T01:20Z","timeTBD":false,"opp":"TB","home":true,"neutral":false,"venue":"Soldier Field","city":"Chicago, IL","final":true,"us":27,"them":24},{"week":11,"date":"2026-11-22T18:00Z","timeTBD":false,"opp":"NO","home":true,"neutral":false,"venue":"Soldier Field","city":"Chicago, IL","final":true,"us":21,"them":13},{"week":12,"date":"2026-11-26T18:00Z","timeTBD":false,"opp":"DET","home":false,"neutral":false,"venue":"Ford Field","city":"Detroit, MI","final":true,"us":39,"them":35},{"week":13,"date":"2026-12-06T18:00Z","timeTBD":false,"opp":"JAX","home":true,"neutral":false,"venue":"Soldier Field","city":"Chicago, IL","final":true,"us":27,"them":9},{"week":14,"date":"2026-12-13T18:00Z","timeTBD":false,"opp":"MIA","home":false,"neutral":false,"venue":"Hard Rock Stadium","city":"Miami Gardens, FL","final":true,"us":29,"them":23},{"week":15,"date":"2026-12-20T01:20Z","timeTBD":false,"opp":"BUF","home":false,"neutral":false,"venue":"Highmark Stadium","city":"Orchard Park, NY","final":false,"us":null,"them":null},{"week":16,"date":"2026-12-25T18:00Z","timeTBD":false,"opp":"GB","home":true,"neutral":false,"venue":"Soldier Field","city":"Chicago, IL","final":false,"us":null,"them":null},{"week":17,"date":"2027-01-03T21:25Z","timeTBD":false,"opp":"DET","home":true,"neutral":false,"venue":"Soldier Field","city":"Chicago, IL","final":false,"us":null,"them":null},{"week":18,"date":"2027-01-10T05:00Z","timeTBD":true,"opp":"MIN","home":false,"neutral":false,"venue":"U.S. Bank Stadium","city":"Minneapolis, MN","final":false,"us":null,"them":null}],"teams":{"ARI":{"name":"Arizona Cardinals","w":4,"l":9,"t":0,"pf":247,"pa":388,"rank":27},"ATL":{"name":"Atlanta Falcons","w":3,"l":10,"t":0,"pf":240,"pa":333,"rank":29},"BAL":{"name":"Baltimore Ravens","w":4,"l":9,"t":0,"pf":297,"pa":353,"rank":24},"BUF":{"name":"Buffalo Bills","w":11,"l":2,"t":0,"pf":390,"pa":281,"rank":2},"CAR":{"name":"Carolina Panthers","w":7,"l":6,"t":0,"pf":361,"pa":354,"rank":15},"CHI":{"name":"Chicago Bears","w":11,"l":2,"t":0,"pf":357,"pa":264,"rank":3},"CIN":{"name":"Cincinnati Bengals","w":9,"l":4,"t":0,"pf":357,"pa":271,"rank":9},"CLE":{"name":"Cleveland Browns","w":8,"l":5,"t":0,"pf":255,"pa":259,"rank":12},"DAL":{"name":"Dallas Cowboys","w":5,"l":8,"t":0,"pf":385,"pa":387,"rank":21},"DEN":{"name":"Denver Broncos","w":10,"l":3,"t":0,"pf":306,"pa":269,"rank":6},"DET":{"name":"Detroit Lions","w":10,"l":3,"t":0,"pf":374,"pa":295,"rank":4},"GB":{"name":"Green Bay Packers","w":7,"l":6,"t":0,"pf":309,"pa":307,"rank":17},"HOU":{"name":"Houston Texans","w":5,"l":8,"t":0,"pf":314,"pa":280,"rank":19},"IND":{"name":"Indianapolis Colts","w":4,"l":9,"t":0,"pf":268,"pa":331,"rank":25},"JAX":{"name":"Jacksonville Jaguars","w":9,"l":4,"t":0,"pf":360,"pa":223,"rank":7},"KC":{"name":"Kansas City Chiefs","w":9,"l":4,"t":0,"pf":318,"pa":216,"rank":8},"LAC":{"name":"Los Angeles Chargers","w":2,"l":12,"t":0,"pf":252,"pa":370,"rank":31},"LAR":{"name":"Los Angeles Rams","w":7,"l":6,"t":0,"pf":296,"pa":244,"rank":14},"LV":{"name":"Las Vegas Raiders","w":5,"l":8,"t":0,"pf":309,"pa":381,"rank":22},"MIA":{"name":"Miami Dolphins","w":1,"l":12,"t":0,"pf":202,"pa":343,"rank":32},"MIN":{"name":"Minnesota Vikings","w":10,"l":3,"t":0,"pf":254,"pa":201,"rank":5},"NE":{"name":"New England Patriots","w":7,"l":6,"t":0,"pf":291,"pa":286,"rank":16},"NO":{"name":"New Orleans Saints","w":3,"l":10,"t":0,"pf":279,"pa":361,"rank":28},"NYG":{"name":"New York Giants","w":7,"l":5,"t":1,"pf":293,"pa":315,"rank":13},"NYJ":{"name":"New York Jets","w":4,"l":9,"t":0,"pf":266,"pa":314,"rank":23},"PHI":{"name":"Philadelphia Eagles","w":4,"l":9,"t":0,"pf":244,"pa":341,"rank":26},"PIT":{"name":"Pittsburgh Steelers","w":8,"l":5,"t":0,"pf":263,"pa":243,"rank":11},"SEA":{"name":"Seattle Seahawks","w":8,"l":5,"t":0,"pf":314,"pa":215,"rank":10},"SF":{"name":"San Francisco 49ers","w":13,"l":1,"t":0,"pf":427,"pa":279,"rank":1},"TB":{"name":"Tampa Bay Buccaneers","w":5,"l":8,"t":0,"pf":296,"pa":291,"rank":20},"TEN":{"name":"Tennessee Titans","w":2,"l":11,"t":0,"pf":268,"pa":378,"rank":30},"WSH":{"name":"Washington Commanders","w":6,"l":6,"t":1,"pf":287,"pa":306,"rank":18}}}</script>
+<script>
+{
+'use strict';
+// ================= tuning (all the difficulty knobs live here) =================
+const T = {
+  yard: 10,            // pixels per yard (horizontal)
+  startYard: 25,       // every game starts on the Bears' 25
+  downs: 4,
+  run: 70,             // player speed, px/s
+  sprint: 108,
+  accel: 700,
+  stamDrain: 0.42,     // full bar lasts about 2.4 s of sprinting
+  stamRegen: 0.24,
+  windedAt: 0.35,      // after emptying the bar, sprint returns at this level
+  spinTime: 0.45,      // untouchable while spinning
+  spinCool: 1.6,
+  allowedUnbeaten: 0,  // games you may leave unbeaten and still unlock the Super Bowl
+};
+// d runs from 0 (worst-ranked team) to 1 (best). The golden team is 1.3.
+const level = d => ({
+  speed: 52 + 20 * d,      // defender top speed (run is 70, sprint 108)
+  accel: 160 + 180 * d,
+  aggro: 70 + 55 * d,      // how close you get before a defender reacts
+  lead: 0.4 * d,          // how far ahead of you they aim (seconds)
+  density: 0.9 + 0.45 * d,  // defenders per 10 yards to go
+});
+const GOLD_D = 1.3;
+
+// name, nickname, primary, secondary
+const TEAMS = {
+  ARI:['Arizona','Cardinals','#97233F','#FFB612'], ATL:['Atlanta','Falcons','#A71930','#101820'],
+  BAL:['Baltimore','Ravens','#241773','#9E7C0C'], BUF:['Buffalo','Bills','#00338D','#C60C30'],
+  CAR:['Carolina','Panthers','#0085CA','#101820'], CHI:['Chicago','Bears','#0B162A','#C83803'],
+  CIN:['Cincinnati','Bengals','#FB4F14','#101820'], CLE:['Cleveland','Browns','#311D00','#FF3C00'],
+  DAL:['Dallas','Cowboys','#003594','#869397'], DEN:['Denver','Broncos','#FB4F14','#002244'],
+  DET:['Detroit','Lions','#0076B6','#B0B7BC'], GB:['Green Bay','Packers','#203731','#FFB612'],
+  HOU:['Houston','Texans','#03202F','#A71930'], IND:['Indianapolis','Colts','#002C5F','#A2AAAD'],
+  JAX:['Jacksonville','Jaguars','#006778','#D7A22A'], KC:['Kansas City','Chiefs','#E31837','#FFB81C'],
+  LV:['Las Vegas','Raiders','#101010','#A5ACAF'], LAC:['Los Angeles','Chargers','#0080C6','#FFC20E'],
+  LAR:['Los Angeles','Rams','#003594','#FFA300'], MIA:['Miami','Dolphins','#008E97','#FC4C02'],
+  MIN:['Minnesota','Vikings','#4F2683','#FFC62F'], NE:['New England','Patriots','#002244','#C60C30'],
+  NO:['New Orleans','Saints','#101820','#D3BC8D'], NYG:['New York','Giants','#0B2265','#A71930'],
+  NYJ:['New York','Jets','#125740','#FFFFFF'], PHI:['Philadelphia','Eagles','#004C54','#A5ACAF'],
+  PIT:['Pittsburgh','Steelers','#101820','#FFB612'], SF:['San Francisco','49ers','#AA0000','#B3995D'],
+  SEA:['Seattle','Seahawks','#002244','#69BE28'], TB:['Tampa Bay','Buccaneers','#D50A0A','#34302B'],
+  TEN:['Tennessee','Titans','#0C2340','#4B92DB'], WSH:['Washington','Commanders','#5A1414','#FFB612'],
+  GOLD:['The Golden','Team','#E8B923','#FFF1B0'],
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ord = n => n + (['th','st','nd','rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : (n % 10 < 4 ? n % 10 : 0)] || 'th');
+const team = a => TEAMS[a] || [a, '', '#555', '#ccc'];
+const fullName = a => { const t = team(a); return (t[0] + ' ' + t[1]).trim(); };
+
+// ================= data =================
+let DATA = null, SOURCE = 'live', PROG = null;
+const SNAP = (() => { try { return JSON.parse($('#snapshot').textContent); } catch { return null; } })();
+const valid = d => d && Number.isInteger(d.season) && Array.isArray(d.games) && d.games.length >= 10 &&
+  d.games.every(g => Number.isInteger(g.week) && typeof g.opp === 'string') && d.teams && Object.keys(d.teams).length >= 30;
+
+async function loadData() {
+  try {
+    const r = await fetch('data/season.json', { cache: 'no-cache' });
+    if (r.ok) { const d = await r.json(); if (valid(d)) return d; }
+  } catch {}
+  SOURCE = 'offline';
+  return valid(SNAP) ? SNAP : null;
+}
+
+const KEY = () => 'bear-down-run:' + DATA.season;
+function loadProg(hotData) {
+  const fresh = { beaten: [], run: 0, sbWon: false };
+  try { const p = JSON.parse(localStorage.getItem(KEY())); if (p && Array.isArray(p.beaten)) return { ...fresh, ...p }; } catch {}
+  const h = hotData && hotData.prog;
+  if (h && h.season === DATA.season && Array.isArray(h.beaten)) return { ...fresh, ...h };
+  return fresh;
+}
+function saveProg() {
+  PROG.season = DATA.season;
+  try { localStorage.setItem(KEY(), JSON.stringify(PROG)); } catch {}
+}
+const beaten = g => PROG.beaten.includes(g.week);
+const unbeatenCount = () => DATA.games.filter(g => !beaten(g)).length;
+const sbUnlocked = () => unbeatenCount() <= T.allowedUnbeaten;
+
+function rankOf(abbr) { return abbr === 'GOLD' ? null : (DATA.teams[abbr] || {}).rank ?? 16; }
+function dOf(game) { return game.gold ? GOLD_D : (32 - clamp(rankOf(game.opp), 1, 32)) / 31; }
+function balls(game) {
+  if (game.gold) return '<span class="balls gold">●●●●●</span>';
+  const r = rankOf(game.opp), n = r <= 8 ? 4 : r <= 16 ? 3 : r <= 24 ? 2 : 1;
+  return `<span class="balls" title="Difficulty ${n} of 4">${'●'.repeat(n)}${'<span style="opacity:.25">●</span>'.repeat(4 - n)}</span>`;
+}
+function rec(abbr) { const t = DATA.teams[abbr]; return t ? `${t.w}-${t.l}${t.t ? '-' + t.t : ''}` : ''; }
+function when(g, long) {
+  if (!g.date) return 'Date TBD';
+  const d = new Date(g.date);
+  if (isNaN(d)) return 'Date TBD';
+  const day = d.toLocaleDateString(undefined, long ? { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' });
+  if (g.timeTBD) return long ? day + ' · time TBD' : day;
+  return long ? day + ' · ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) : day;
+}
+function realResult(g) {
+  if (!g.final || g.us == null) return '';
+  return `${g.us > g.them ? 'W' : g.us < g.them ? 'L' : 'T'} ${g.us}-${g.them}`;
+}
+function superBowlGame() {
+  const sb = DATA.superBowl || {};
+  return { week: 'SB', gold: true, opp: 'GOLD', home: true, neutral: true, date: sb.date || null, timeTBD: false,
+    venue: sb.venue || '', city: sb.city || '', name: sb.name || 'Super Bowl' };
+}
+
+// ================= input =================
+const held = new Set();
+let spinPressed = false;
+const GAME_KEYS = ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyA','KeyS'];
+addEventListener('keydown', e => {
+  const inPlay = ['ready','play','tackled','td'].includes(G.state);
+  if (inPlay && GAME_KEYS.includes(e.code)) e.preventDefault();
+  if (inPlay) {
+    held.add(e.code);
+    if (e.code === 'KeyS' && !e.repeat) spinPressed = true;
+    if ((e.code === 'Escape' || e.code === 'KeyP') && !e.repeat) pause();
+    return;
+  }
+  if (ui.hidden) return;
+  if (e.code === 'Escape' && UI.back) { e.preventDefault(); UI.back(); return; }
+  if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) {
+    const bs = [...ui.querySelectorAll('button:not([disabled])')];
+    if (!bs.length) return;
+    e.preventDefault();
+    const i = bs.indexOf(document.activeElement);
+    const dir = (e.code === 'ArrowDown' || e.code === 'ArrowRight') ? 1 : -1;
+    const n = i < 0 ? 0 : (i + dir + bs.length) % bs.length;
+    bs[n].focus(); bs[n].scrollIntoView({ block: 'nearest' });
+  }
+});
+addEventListener('keyup', e => held.delete(e.code));
+addEventListener('blur', () => { held.clear(); if (G.state === 'play') pause(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { held.clear(); if (G.state === 'play' || G.state === 'ready') pause(); } });
+const down = c => held.has(c) ? 1 : 0;
+
+// ================= screens =================
+const ui = $('#ui');
+const UI = { back: null };
+function show(html, back, focusSel) {
+  ui.innerHTML = html; ui.hidden = false; ui.scrollTop = 0; UI.back = back || null;
+  const f = (focusSel && ui.querySelector(focusSel)) || ui.querySelector('button:not([disabled])');
+  if (f) f.focus({ preventScroll: true });
+}
+function hideUI() { ui.hidden = true; UI.back = null; ui.innerHTML = ''; }
+ui.addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]');
+  if (!b || b.disabled) return;
+  const a = b.dataset.a, v = b.dataset.v;
+  ({
+    season: () => { G.mode = 'season'; PROG.run >= DATA.games.length ? toSuperBowl() : card(DATA.games[PROG.run]); },
+    restart: () => { PROG.run = 0; saveProg(); G.mode = 'season'; card(DATA.games[0]); },
+    pick: () => gameList(),
+    help: () => help(),
+    title: () => title(),
+    game: () => { G.mode = 'pick'; card(v === 'SB' ? superBowlGame() : DATA.games.find(g => String(g.week) === v)); },
+    kick: () => startGame(G.game),
+    retry: () => startGame(G.game),
+    next: () => nextInSeason(),
+    resume: () => resume(),
+    quit: () => { G.state = 'menu'; G.mode === 'season' ? title() : gameList(); },
+  })[a]?.();
+});
+
+function title() {
+  G.state = 'menu'; drawAttract();
+  const n = DATA.games.length, run = PROG.run, chi = DATA.teams.CHI;
+  const left = unbeatenCount() - T.allowedUnbeaten;
+  const seasonLabel = run === 0 ? 'Play full season' : run >= n ? 'Season done: Super Bowl' : `Continue season · game ${run + 1} of ${n}`;
+  show(`
+    <h2>BEAR DOWN RUN</h2>
+    <p class="big">${esc(DATA.season)} Chicago Bears${chi ? ' · ' + esc(rec('CHI')) : ''}</p>
+    <p>Get the ball to the end zone in four downs. Every team on the schedule, in order.</p>
+    <div class="btns">
+      <button class="b go" data-a="season">${esc(seasonLabel)}</button>
+      <button class="b" data-a="pick">Pick a game</button>
+      <button class="b" data-a="help">How to play</button>
+    </div>
+    ${run > 0 ? '<div class="btns"><button class="b small" data-a="restart">Restart season from week 1</button></div>' : ''}
+    <p>${PROG.beaten.length} of ${n} games beaten · ${sbUnlocked() ? (PROG.sbWon ? 'Super Bowl champions' : 'Super Bowl unlocked') : `Super Bowl unlocks after ${left} more win${left === 1 ? '' : 's'}`}</p>
+  `);
+}
+
+function help() {
+  show(`
+    <h2>HOW TO PLAY</h2>
+    <div class="card"><dl class="info">
+      <dt>Goal</dt><dd>Start on your own 25. Reach the end zone within four downs. Each tackle sets the next line of scrimmage.</dd>
+      <dt>Run</dt><dd>Arrow keys.</dd>
+      <dt>Sprint</dt><dd>Hold A. Watch the stamina bar; empty it and you're winded until it refills a bit.</dd>
+      <dt>Spin</dt><dd>Press S. For a split second nobody can tackle you, and anyone who hits you bounces off. Short cooldown.</dd>
+      <dt>Difficulty</dt><dd>Set by each opponent's current NFL ranking, refreshed weekly: faster, smarter, more defenders.</dd>
+      <dt>Super Bowl</dt><dd>Beat every game on the schedule, in full-season mode or one at a time, to face the Golden Team.</dd>
+    </dl></div>
+    <div class="btns"><button class="b go" data-a="title">Back</button></div>
+  `, title);
+}
+
+function gameList(focusWeek) {
+  G.state = 'menu'; drawAttract();
+  const rows = [];
+  const maxWeek = Math.max(...DATA.games.map(g => g.week));
+  for (let w = 1; w <= maxWeek; w++) {
+    const g = DATA.games.find(x => x.week === w);
+    if (!g) { if (w === DATA.bye) rows.push(`<button class="row bye" disabled><span class="wk">WK ${w}</span><span class="opp">Bye week</span><span></span><span></span><span></span></button>`); continue; }
+    const r = realResult(g);
+    rows.push(`<button class="row${beaten(g) ? ' done' : ''}" data-a="game" data-v="${g.week}">
+      <span class="wk">WK ${g.week}</span>
+      <span class="opp">${g.home ? 'vs' : '@'} ${esc(team(g.opp)[1] || g.opp)} <span style="color:var(--mute)">#${esc(rankOf(g.opp))}</span></span>
+      <span class="res">${r ? esc(r) : esc(when(g))}</span>
+      ${balls(g)}
+      <span class="st">${beaten(g) ? 'BEAT' : ''}</span></button>`);
+  }
+  const sb = superBowlGame(), open = sbUnlocked();
+  rows.push(`<button class="row sb${PROG.sbWon ? ' done' : ''}" data-a="game" data-v="SB" ${open ? '' : 'disabled'}>
+    <span class="wk">SB</span><span class="opp">${esc(sb.name)} · Golden Team</span>
+    <span class="res">${open ? esc(when(sb)) : 'Locked'}</span>${balls(sb)}<span class="st">${PROG.sbWon ? 'WON' : open ? '' : unbeatenCount() - T.allowedUnbeaten + ' left'}</span></button>`);
+  show(`<h2>${esc(DATA.season)} SCHEDULE</h2><p>Real results and current rank (#1 is toughest). Pick any game.</p>
+    <div class="list">${rows.join('')}</div>
+    <div class="btns"><button class="b" data-a="title">Back</button></div>`, title,
+    focusWeek != null ? `[data-v="${focusWeek}"]` : null);
+}
+
+function card(g) {
+  if (!g) { title(); return; }
+  G.state = 'menu'; G.game = g; drawAttract(g);
+  const o = team(g.opp), us = team('CHI');
+  const t = DATA.teams[g.opp];
+  const where = [g.venue, g.city].filter(Boolean).join(' · ') || 'TBD';
+  let result;
+  if (g.gold) result = 'The championship. One run, four downs.';
+  else if (g.final && g.us != null) result = `<span class="${g.us > g.them ? 'w' : 'l'}">Bears ${g.us > g.them ? 'won' : g.us < g.them ? 'lost' : 'tied'} ${g.us}–${g.them}</span>`;
+  else result = 'Not played yet';
+  const header = G.mode === 'season' && !g.gold ? `Full season · game ${DATA.games.indexOf(g) + 1} of ${DATA.games.length}` : g.gold ? esc(g.name) : `Week ${g.week}`;
+  show(`
+    <p class="px">${header}</p>
+    <div class="vs">
+      <span class="chip" style="background:${us[2]};color:${us[3]}">BEARS</span>
+      <span>${g.gold ? 'VS' : g.home ? 'VS' : '@'}</span>
+      <span class="chip" style="background:${o[2]};color:${o[3]}">${esc((o[1] || g.opp).toUpperCase())}</span>
+    </div>
+    <div class="card"><dl class="info">
+      <dt>${g.gold ? 'Game' : 'Week ' + esc(g.week)}</dt><dd>${esc(when(g, true))}</dd>
+      <dt>Where</dt><dd>${esc(where)}${g.home && !g.gold ? ' (home)' : g.gold ? '' : ' (away)'}</dd>
+      <dt>Opponent</dt><dd>${g.gold ? 'The Golden Team: faster than anyone in the league' : esc(fullName(g.opp)) + (t ? ` · ${esc(rec(g.opp))} · ranked ${esc(ord(t.rank))} of 32` : '')}</dd>
+      <dt>${g.gold ? 'Stakes' : 'Real game'}</dt><dd>${result}</dd>
+      <dt>Difficulty</dt><dd>${balls(g)}</dd>
+      <dt>Your status</dt><dd>${g.gold ? (PROG.sbWon ? '<span class="w">Champions</span>' : 'Not won yet') : beaten(g) ? '<span class="w">Beaten</span>' : 'Not beaten yet'}</dd>
+    </dl></div>
+    <div class="btns">
+      <button class="b go" data-a="kick">Kick off</button>
+      <button class="b" data-a="${G.mode === 'season' ? 'title' : 'pick'}">Back</button>
+    </div>
+  `, () => G.mode === 'season' ? title() : gameList(g.week));
+}
+
+function toSuperBowl() { G.mode = 'season'; card(superBowlGame()); }
+
+function nextInSeason() {
+  if (G.mode !== 'season') { gameList(G.game.week); return; }
+  if (PROG.run < DATA.games.length) card(DATA.games[PROG.run]);
+  else if (sbUnlocked()) toSuperBowl();
+  else title();
+}
+
+function pause() {
+  if (!['ready','play'].includes(G.state)) return;
+  G.paused = G.state; G.state = 'paused'; held.clear();
+  show(`<h2>PAUSED</h2><p>${esc(ord(G.down))} down · ${Math.ceil((1000 - G.los) / T.yard)} yards to go</p>
+    <div class="btns"><button class="b go" data-a="resume">Resume</button><button class="b" data-a="retry">Restart game</button><button class="b" data-a="quit">Quit</button></div>`, resume);
+}
+function resume() { if (G.state !== 'paused') return; hideUI(); G.state = G.paused; last = performance.now(); }
+
+// ================= game =================
+const cv = $('#cv'), ctx = cv.getContext('2d');
+const W = 320, H = 180, FT = 26, FB = 172, GOAL = 1000, END = 1100;
+const G = { state: 'loading', mode: 'pick', game: null, down: 1, los: 250, t: 0, p: null, defs: [], timer: 0, msg: '', sub: '', cam: 0, k: null, paused: null, won: false };
+window.__bdr = G; // hooks for automated tests
+window.__bdrT = { step: dt => step(dt), held, startGame: g => startGame(g), level, setSpin: () => { spinPressed = true; } };
+
+let seed = 1;
+const rng = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+function startGame(g) {
+  if (!g) return;
+  hideUI();
+  G.game = g; G.k = level(dOf(g)); G.down = 1; G.los = T.startYard * T.yard; G.won = false;
+  seed = (Date.now() & 0xffffff) ^ 0x5bd1;
+  setupDown();
+}
+
+function setupDown() {
+  spinPressed = false;
+  const los = G.los, k = G.k, mid = (FT + FB) / 2;
+  G.p = { x: los, y: mid, vx: 0, vy: 0, stam: 1, winded: false, spin: 0, cool: 0, face: 1, anim: 0 };
+  const remaining = GOAL - los;
+  const n = clamp(Math.round(remaining / (10 * T.yard) * k.density), 3, 16);
+  G.defs = [];
+  for (let i = 0; i < n; i++) {
+    const x = Math.min(END - 12, los + 70 + Math.max(0, remaining - 50) * (i + rng()) / n);
+    const y = FT + 8 + rng() * (FB - FT - 16);
+    G.defs.push({ x, y, hx: x, hy: y, vx: 0, vy: 0, on: false, stun: 0, ph: rng() * 6.28, anim: 0, face: -1 });
+  }
+  G.t = 0; G.state = 'ready'; G.timer = 1.4;
+  const togo = Math.ceil(remaining / T.yard);
+  G.msg = `${ord(G.down).toUpperCase()} DOWN`; G.sub = `${togo} YARD${togo === 1 ? '' : 'S'} TO GO`;
+  G.cam = clamp(G.p.x - 110, -100, END - W);
+}
+
+function approach(o, tx, ty, maxDv) {
+  const dx = tx - o.vx, dy = ty - o.vy, m = Math.hypot(dx, dy);
+  if (m <= maxDv) { o.vx = tx; o.vy = ty; } else { o.vx += dx / m * maxDv; o.vy += dy / m * maxDv; }
+}
+
+function step(dt) {
+  if (G.state === 'ready') { G.timer -= dt; if (G.timer <= 0) { G.state = 'play'; G.msg = ''; } return; }
+  if (G.state === 'tackled' || G.state === 'td') { G.timer -= dt; G.t += dt; if (G.timer <= 0) afterPlay(); return; }
+  if (G.state !== 'play') return;
+  G.t += dt;
+  const p = G.p, k = G.k;
+
+  // --- player ---
+  let ix = down('ArrowRight') - down('ArrowLeft'), iy = down('ArrowDown') - down('ArrowUp');
+  const len = Math.hypot(ix, iy);
+  if (len) { ix /= len; iy /= len; }
+  const sprinting = len > 0 && held.has('KeyA') && !p.winded;
+  if (sprinting) { p.stam = Math.max(0, p.stam - T.stamDrain * dt); if (p.stam === 0) p.winded = true; }
+  else { p.stam = Math.min(1, p.stam + T.stamRegen * dt); if (p.winded && p.stam >= T.windedAt) p.winded = false; }
+  if (spinPressed && p.cool <= 0) { p.spin = T.spinTime; p.cool = T.spinCool + T.spinTime; }
+  spinPressed = false;
+  const sp = (sprinting ? T.sprint : T.run) * (p.spin > 0 ? 0.9 : 1);
+  approach(p, ix * sp, iy * sp, T.accel * dt);
+  p.x = Math.max(p.x + p.vx * dt, -90);
+  p.y = clamp(p.y + p.vy * dt, FT + 6, FB - 2);
+  if (p.vx > 5) p.face = 1; else if (p.vx < -5) p.face = -1;
+  p.anim += Math.hypot(p.vx, p.vy) * dt;
+  p.spin = Math.max(0, p.spin - dt); p.cool = Math.max(0, p.cool - dt);
+  G.cam += (clamp(p.x - 110, -100, END - W) - G.cam) * Math.min(1, dt * 10);
+
+  if (p.x >= GOAL) { G.state = 'td'; G.timer = 2.2; G.msg = 'TOUCHDOWN!'; G.sub = G.game.gold ? 'SUPER BOWL CHAMPIONS' : 'BEARS WIN'; G.won = true; return; }
+
+  // --- defenders ---
+  const defs = G.defs;
+  for (const d of defs) {
+    const dx = p.x - d.x, dy = p.y - d.y, dist = Math.hypot(dx, dy) || 0.001;
+    if (d.stun > 0) {
+      d.stun -= dt; d.vx *= Math.pow(0.02, dt); d.vy *= Math.pow(0.02, dt);
+    } else {
+      if (!d.on && G.t > 0.3 && (dist < k.aggro || p.x > d.x + 16)) d.on = true;
+      let tx, ty, speed;
+      if (d.on) {
+        const lead = k.lead * Math.min(1, dist / 90);
+        tx = p.x + p.vx * lead; ty = p.y + p.vy * lead; speed = k.speed;
+      } else {
+        tx = d.hx - 6 * Math.sin(G.t * 0.8 + d.ph); ty = d.hy + 8 * Math.sin(G.t * 1.3 + d.ph); speed = 18;
+      }
+      let ux = tx - d.x, uy = ty - d.y; const um = Math.hypot(ux, uy) || 1; ux /= um; uy /= um;
+      // keep defenders from stacking on top of each other
+      for (const o of defs) {
+        if (o === d) continue;
+        const sx = d.x - o.x, sy = d.y - o.y, s = Math.hypot(sx, sy);
+        if (s > 0 && s < 12) { ux += sx / s * 0.6; uy += sy / s * 0.6; }
+      }
+      const um2 = Math.hypot(ux, uy) || 1;
+      approach(d, ux / um2 * speed, uy / um2 * speed, k.accel * dt);
+    }
+    d.x += d.vx * dt; d.y = clamp(d.y + d.vy * dt, FT + 6, FB - 2);
+    d.anim += Math.hypot(d.vx, d.vy) * dt;
+    if (d.vx > 4) d.face = 1; else if (d.vx < -4) d.face = -1;
+
+    const cdx = p.x - d.x, cdy = (p.y - d.y) * 1.3, cd = Math.hypot(cdx, cdy);
+    if (cd < 8.5 && d.stun <= 0) {
+      if (p.spin > 0) { // shed the tackle
+        const nx = -cdx / (cd || 1), ny = -cdy / (cd || 1);
+        d.stun = 0.8; d.vx = nx * 130; d.vy = ny * 90;
+      } else {
+        tackle(); return;
+      }
+    }
+  }
+}
+
+function tackle() {
+  const p = G.p;
+  const spot = clamp(Math.round(p.x), T.yard, GOAL - 1);
+  const gain = Math.round((spot - G.los) / T.yard);
+  G.state = 'tackled'; G.timer = 1.4; G.newLos = spot;
+  G.msg = 'TACKLED!';
+  G.sub = G.down >= T.downs ? 'TURNOVER ON DOWNS' : gain === 0 ? 'NO GAIN' : gain > 0 ? `GAIN OF ${gain}` : `LOSS OF ${-gain}`;
+}
+
+function afterPlay() {
+  if (G.won) { win(); return; }
+  if (G.down >= T.downs) { lose(); return; }
+  G.down++; G.los = G.newLos; setupDown();
+}
+
+function win() {
+  const g = G.game;
+  G.state = 'over';
+  if (g.gold) {
+    PROG.sbWon = true; saveProg();
+    show(`<h2 class="gold">SUPER BOWL CHAMPIONS</h2>
+      <p class="big">The Bears beat the Golden Team${g.name ? ' in ' + esc(g.name) : ''}.</p>
+      <p>Your ${esc(DATA.season)} season is complete.</p>
+      <div class="btns"><button class="b go" data-a="title">Title screen</button><button class="b" data-a="retry">Play it again</button></div>`, title);
+    return;
+  }
+  const first = !beaten(g);
+  if (first) PROG.beaten.push(g.week);
+  const justUnlocked = first && sbUnlocked() && unbeatenCount() === T.allowedUnbeaten;
+  if (G.mode === 'season') { const i = DATA.games.indexOf(g); if (i >= PROG.run) PROG.run = i + 1; }
+  saveProg();
+  const nextLabel = G.mode === 'season' ? (PROG.run < DATA.games.length ? 'Next game' : sbUnlocked() ? 'On to the Super Bowl' : 'Title screen') : 'Back to schedule';
+  show(`<h2>TOUCHDOWN!</h2>
+    <p class="big">Bears beat the ${esc(team(g.opp)[1])} in ${G.down} down${G.down === 1 ? '' : 's'}.</p>
+    ${justUnlocked ? '<p style="color:var(--gold)">Super Bowl unlocked!</p>' : ''}
+    <div class="btns"><button class="b go" data-a="next">${esc(nextLabel)}</button><button class="b" data-a="retry">Replay</button></div>`,
+    () => nextInSeason());
+}
+
+function lose() {
+  const g = G.game;
+  G.state = 'over';
+  show(`<h2>TURNOVER ON DOWNS</h2>
+    <p class="big">Stopped ${Math.ceil((GOAL - G.newLos) / T.yard)} yards short against ${g.gold ? 'the Golden Team' : 'the ' + esc(team(g.opp)[1])}.</p>
+    <div class="btns"><button class="b go" data-a="retry">Retry</button><button class="b" data-a="quit">${G.mode === 'season' ? 'Title screen' : 'Back to schedule'}</button></div>`,
+    () => (G.mode === 'season' ? title() : gameList(g.week)));
+}
+
+// ================= drawing =================
+const CROWD = Array.from({ length: 512 }, (_, i) => ['#1b2a47','#2c3e63','#C83803','#e8e2d6','#0B162A','#3a4f78','#d9a441'][(i * 7919 + (i >> 2) * 31) % 7]);
+function font(px) { ctx.font = `${px}px "Press Start 2P", monospace`; }
+function text(s, x, y, color, px = 8, align = 'left') {
+  font(px); ctx.textAlign = align; ctx.textBaseline = 'top';
+  ctx.fillStyle = '#000'; ctx.fillText(s, Math.round(x) + 1, Math.round(y) + 1);
+  ctx.fillStyle = color; ctx.fillText(s, Math.round(x), Math.round(y));
+}
+
+function uniforms(g) {
+  const o = team(g ? g.opp : 'GB');
+  const bearsHome = !g || g.home || g.gold;
+  const bears = bearsHome
+    ? { jersey: '#0B162A', trim: '#C83803', helmet: '#0B162A', pants: '#f2f2f2', mask: '#C83803' }
+    : { jersey: '#f2f2f2', trim: '#0B162A', helmet: '#0B162A', pants: '#f2f2f2', mask: '#C83803' };
+  let them;
+  if (g && g.gold) them = { jersey: '#E8B923', trim: '#fff1b0', helmet: '#C99A12', pants: '#fff1b0', mask: '#fff', gold: true };
+  else if (bearsHome) them = { jersey: '#f4f4f4', trim: o[2], helmet: o[2], pants: '#e6e6e6', mask: o[3] };
+  else them = { jersey: o[2], trim: o[3], helmet: o[2], pants: '#e6e6e6', mask: o[3] };
+  return { bears, them };
+}
+
+function guy(x, y, u, anim, face, ball, flash) {
+  x = Math.round(x); y = Math.round(y);
+  const top = y - 13, f = (anim / 6 | 0) % 2;
+  ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect(x - 4, y - 1, 9, 2);
+  const R = (c, a, b, w, h) => { ctx.fillStyle = c; ctx.fillRect(a, b, w, h); };
+  // outline
+  R('#050505', x - 3, top - 1, 7, 6); R('#050505', x - 4, top + 4, 9, 7); R('#050505', x - 3, top + 10, 7, 4);
+  // legs
+  const sock = u.jersey;
+  if (f) { R(sock, x - 3, top + 11, 2, 2); R(sock, x + 1, top + 11, 2, 1); }
+  else { R(sock, x - 2, top + 11, 2, 1); R(sock, x + 1, top + 11, 2, 2); }
+  R(u.pants, x - 2, top + 9, 5, 2);
+  // body
+  R(flash ? '#ffffff' : u.jersey, x - 3, top + 4, 7, 5);
+  R(u.trim, x - 3, top + 4, 1, 2); R(u.trim, x + 3, top + 4, 1, 2); R(u.trim, x, top + 5, 1, 3);
+  // helmet
+  R(u.helmet, x - 2, top, 5, 4); R(u.trim, x, top, 1, 1);
+  R(u.mask, face > 0 ? x + 2 : x - 2, top + 2, 1, 2);
+  if (ball) { const bx = face > 0 ? x + 3 : x - 5; R('#050505', bx - 1, top + 5, 5, 4); R('#7a3d14', bx, top + 6, 3, 2); R('#fff', bx + 1, top + 6, 1, 1); }
+}
+
+function drawField(cam, g) {
+  const cx = Math.round(cam);
+  ctx.fillStyle = '#081225'; ctx.fillRect(0, 0, W, H);
+  // crowd
+  const off = Math.floor(cx * 0.5);
+  for (let i = 0; i < W / 2 + 1; i++) {
+    const c = CROWD[((i + (off >> 1)) % 512 + 512) % 512];
+    ctx.fillStyle = c; ctx.fillRect(i * 2 - (off & 1), 16, 2, 2); ctx.fillRect(i * 2 - (off & 1), 20, 2, 2);
+    ctx.fillStyle = CROWD[((i * 3 + (off >> 1)) % 512 + 512) % 512]; ctx.fillRect(i * 2 - (off & 1), 18, 2, 2); ctx.fillRect(i * 2 - (off & 1), 174, 2, 2); ctx.fillRect(i * 2 - (off & 1), 177, 2, 2);
+  }
+  // grass stripes, every 5 yards
+  for (let x = Math.floor(cx / 50) * 50; x < cx + W; x += 50) {
+    ctx.fillStyle = (Math.floor(x / 50) & 1) ? '#3f8a37' : '#47963e';
+    ctx.fillRect(x - cx, FT - 2, 50, FB - FT + 4);
+  }
+  // end zones
+  const o = team(g ? g.opp : 'GB');
+  const homeColor = !g || g.home ? '#0B162A' : o[2];
+  const ezColor = g && g.gold ? '#b8901a' : homeColor;
+  const ezText = g && g.gold ? 'SUPER BOWL' : (!g || g.home ? 'BEARS' : (o[1] || g.opp).toUpperCase());
+  for (const [x0, word] of [[-100, !g || g.home || (g && g.gold) ? 'CHICAGO' : ezText], [GOAL, ezText]]) {
+    if (x0 + 100 < cx || x0 > cx + W) continue;
+    ctx.fillStyle = ezColor; ctx.fillRect(x0 - cx, FT - 2, 100, FB - FT + 4);
+    ctx.save(); ctx.translate(x0 - cx + 50, (FT + FB) / 2); ctx.rotate(x0 < 0 ? Math.PI / 2 : -Math.PI / 2);
+    const px = word.length * 16 > 136 ? 8 : 16;
+    font(px); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillText(word, 2, 2);
+    ctx.fillStyle = g && g.gold ? '#fff1b0' : '#ffffff'; ctx.fillText(word, 0, 0);
+    ctx.restore();
+  }
+  // yard lines, hashes, numbers
+  ctx.fillStyle = 'rgba(255,255,255,.85)';
+  for (let x = Math.max(0, Math.floor(cx / 10) * 10); x <= Math.min(GOAL, cx + W); x += 10) {
+    const sx = x - cx;
+    if (x % 50 === 0) ctx.fillRect(sx, FT, 1, FB - FT);
+    else { ctx.fillRect(sx, FT + 2, 1, 2); ctx.fillRect(sx, FB - 4, 1, 2); ctx.fillRect(sx, FT + 52, 1, 2); ctx.fillRect(sx, FB - 54, 1, 2); }
+  }
+  for (let x = 100; x < GOAL; x += 100) {
+    if (x < cx - 20 || x > cx + W + 20) continue;
+    const yd = x <= 500 ? x / 10 : (GOAL - x) / 10;
+    font(8); ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillStyle = 'rgba(255,255,255,.75)';
+    ctx.fillText(String(yd), x - cx, FT + 8); ctx.fillText(String(yd), x - cx, FB - 16);
+  }
+  // sidelines and goal lines
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, FT - 2, W, 2); ctx.fillRect(0, FB, W, 2);
+  if (0 >= cx && 0 <= cx + W) ctx.fillRect(-cx, FT, 2, FB - FT);
+  if (GOAL >= cx && GOAL <= cx + W) ctx.fillRect(GOAL - cx - 1, FT, 2, FB - FT);
+}
+
+function drawHUD() {
+  const p = G.p, g = G.game;
+  ctx.fillStyle = '#060d1a'; ctx.fillRect(0, 0, W, 15);
+  ctx.fillStyle = '#C83803'; ctx.fillRect(0, 15, W, 1);
+  text(`${ord(G.down).toUpperCase()}`, 4, 4, '#fff');
+  const x = G.state === 'ready' ? G.los : p.x;
+  const yd = Math.round(x / T.yard), opp = g.gold ? 'SB' : g.opp;
+  const spot = yd <= 0 ? 'CHI 1' : yd < 50 ? `CHI ${yd}` : yd === 50 ? 'MID 50' : yd >= 100 ? 'END ZONE' : `${opp} ${100 - yd}`;
+  text(spot, 44, 4, '#ffd6c4');
+  text(`${Math.max(0, Math.ceil((GOAL - x) / T.yard))} TO GO`, 124, 4, '#fff');
+  // sprint (stamina) and spin (reload) bars, each labelled
+  const bar = (x, w, fill, color, label, lit) => {
+    ctx.fillStyle = '#000'; ctx.fillRect(x, 3, w, 10);
+    ctx.fillStyle = '#1b2440'; ctx.fillRect(x + 1, 4, w - 2, 8);
+    ctx.fillStyle = color; ctx.fillRect(x + 1, 4, Math.round((w - 2) * clamp(fill, 0, 1)), 8);
+    text(label, x + w / 2, 4, lit ? '#fff' : '#8a96b2', 8, 'center');
+  };
+  bar(208, 56, p.stam, p.winded ? '#7a2a14' : p.stam > 0.35 ? '#3f9e4a' : '#b8901a', 'SPRINT', !p.winded);
+  const ready = p.cool <= 0, reload = 1 - p.cool / (T.spinCool + T.spinTime);
+  bar(268, 48, ready ? 1 : reload, ready ? '#C83803' : '#6a2a12', 'SPIN', ready);
+}
+
+function banner(msg, sub, color) {
+  if (!msg) return;
+  ctx.fillStyle = 'rgba(6,13,26,.8)'; ctx.fillRect(0, 34, W, 38);
+  ctx.fillStyle = color; ctx.fillRect(0, 34, W, 2); ctx.fillRect(0, 70, W, 2);
+  text(msg, W / 2, 41, '#fff', 16, 'center');
+  if (sub) text(sub, W / 2, 59, color === '#E8B923' ? '#ffe28a' : '#ffd6c4', 8, 'center');
+}
+
+function render() {
+  if (!G.p) return;
+  const g = G.game, u = uniforms(g), p = G.p;
+  drawField(G.cam, g);
+  const cx = Math.round(G.cam);
+  // line of scrimmage
+  if (G.state === 'ready') { ctx.fillStyle = '#4d8cff'; ctx.fillRect(G.los - cx, FT, 1, FB - FT); }
+  const actors = G.defs.map(d => ({ y: d.y, draw: () => {
+    let uu = u.them;
+    if (uu.gold && ((G.t * 5 + d.ph) | 0) % 6 === 0) uu = { ...uu, jersey: '#ffe28a' };
+    guy(d.x - cx, d.y, uu, d.anim, d.face, false, false);
+  } }));
+  const spinFace = p.spin > 0 ? ((p.spin * 20 | 0) % 2 ? 1 : -1) : p.face;
+  actors.push({ y: p.y, draw: () => guy(p.x - cx, p.y, u.bears, p.anim, spinFace, true, p.spin > 0 && (p.spin * 30 | 0) % 2 === 0) });
+  actors.sort((a, b) => a.y - b.y).forEach(a => a.draw());
+  drawHUD();
+  if (G.state === 'ready') banner(G.msg, G.sub, '#4d8cff');
+  else if (G.state === 'tackled') banner(G.msg, G.sub, '#C83803');
+  else if (G.state === 'td') banner(G.msg, G.sub, '#E8B923');
+}
+
+// Background behind menus: an empty field
+function drawAttract(g) {
+  G.p = null;
+  drawField(g ? 180 : 380, g || null);
+  const u = uniforms(g || null);
+  guy(110, 100, u.bears, 0, 1, true, false);
+  guy(190, 84, u.them, 6, -1, false, false); guy(214, 118, u.them, 0, -1, false, false);
+}
+
+// ================= loop =================
+const STEP = 1 / 120;
+let last = performance.now(), acc = 0;
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (['ready','play','tackled','td'].includes(G.state)) {
+    acc += dt;
+    while (acc >= STEP) { step(STEP); acc -= STEP; }
+    render();
+  } else acc = 0;
+  requestAnimationFrame(frame);
+}
+
+// ================= boot =================
+async function start(hotData) {
+  try { await Promise.race([document.fonts.load('8px "Press Start 2P"'), new Promise(r => setTimeout(r, 2500))]); } catch {}
+  DATA = await loadData();
+  if (!DATA) { show('<h2>NO SCHEDULE</h2><p>The season data could not be loaded. Try again later.</p>'); return; }
+  PROG = loadProg(hotData);
+  // keep only weeks that exist in this season's schedule
+  PROG.beaten = PROG.beaten.filter(w => DATA.games.some(g => g.week === w));
+  PROG.run = clamp(PROG.run | 0, 0, DATA.games.length);
+  saveProg();
+  window.claude?.hot?.snapshot?.(() => ({ prog: PROG }));
+  const asOf = DATA.ranksAsOf ? new Date(DATA.ranksAsOf + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+  $('#marq-sub').textContent = `${DATA.season} season · ${rec('CHI')}`;
+  $('#foot').textContent = `Schedule, results and standings from ESPN. Difficulty ranks as of ${asOf}.` + (SOURCE === 'offline' ? ' (Using the built-in copy: live data could not be reached.)' : '') + ' Team names and colors belong to the NFL and its clubs; fan project.';
+  title();
+  requestAnimationFrame(frame);
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

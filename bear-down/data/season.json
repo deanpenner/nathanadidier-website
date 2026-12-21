@@ -1,0 +1,526 @@
+{
+ "updated": "2026-12-19T21:07Z",
+ "season": 2026,
+ "team": "CHI",
+ "bye": 10,
+ "superBowl": {
+  "name": "Super Bowl LXI",
+  "date": "2027-02-14T23:30Z",
+  "venue": "SoFi Stadium",
+  "city": "Inglewood, CA"
+ },
+ "ranksAsOf": "2026-12-19",
+ "games": [
+  {
+   "week": 1,
+   "date": "2026-09-13T17:00Z",
+   "timeTBD": false,
+   "opp": "CAR",
+   "home": false,
+   "neutral": false,
+   "venue": "Bank of America Stadium",
+   "city": "Charlotte, NC",
+   "final": true,
+   "us": 59,
+   "them": 37
+  },
+  {
+   "week": 2,
+   "date": "2026-09-20T17:00Z",
+   "timeTBD": false,
+   "opp": "MIN",
+   "home": true,
+   "neutral": false,
+   "venue": "Soldier Field",
+   "city": "Chicago, IL",
+   "final": true,
+   "us": 3,
+   "them": 9
+  },
+  {
+   "week": 3,
+   "date": "2026-09-29T00:15Z",
+   "timeTBD": false,
+   "opp": "PHI",
+   "home": true,
+   "neutral": false,
+   "venue": "Soldier Field",
+   "city": "Chicago, IL",
+   "final": true,
+   "us": 27,
+   "them": 7
+  },
+  {
+   "week": 4,
+   "date": "2026-10-04T17:00Z",
+   "timeTBD": false,
+   "opp": "NYJ",
+   "home": true,
+   "neutral": false,
+   "venue": "Soldier Field",
+   "city": "Chicago, IL",
+   "final": true,
+   "us": 23,
+   "them": 12
+  },
+  {
+   "week": 5,
+   "date": "2026-10-11T17:00Z",
+   "timeTBD": false,
+   "opp": "GB",
+   "home": false,
+   "neutral": false,
+   "venue": "Lambeau Field",
+   "city": "Green Bay, WI",
+   "final": true,
+   "us": 7,
+   "them": 31
+  },
+  {
+   "week": 6,
+   "date": "2026-10-18T17:00Z",
+   "timeTBD": false,
+   "opp": "ATL",
+   "home": false,
+   "neutral": false,
+   "venue": "Mercedes-Benz Stadium",
+   "city": "Atlanta, GA",
+   "final": true,
+   "us": 31,
+   "them": 23
+  },
+  {
+   "week": 7,
+   "date": "2026-10-23T00:15Z",
+   "timeTBD": false,
+   "opp": "NE",
+   "home": true,
+   "neutral": false,
+   "venue": "Soldier Field",
+   "city": "Chicago, IL",
+   "final": true,
+   "us": 30,
+   "them": 24
+  },
+  {
+   "week": 8,
+   "date": "2026-11-03T01:15Z",
+   "timeTBD": false,
+   "opp": "SEA",
+   "home": false,
+   "neutral": false,
+   "venue": "Lumen Field",
+   "city": "Seattle, WA",
+   "final": true,
+   "us": 34,
+   "them": 17
+  },
+  {
+   "week": 9,
+   "date": "2026-11-09T01:20Z",
+   "timeTBD": false,
+   "opp": "TB",
+   "home": true,
+   "neutral": false,
+   "venue": "Soldier Field",
+   "city": "Chicago, IL",
+   "final": true,
+   "us": 27,
+   "them": 24
+  },
+  {
+   "week": 11,
+   "date": "2026-11-22T18:00Z",
+   "timeTBD": false,
+   "opp": "NO",
+   "home": true,
+   "neutral": false,
+   "venue": "Soldier Field",
+   "city": "Chicago, IL",
+   "final": true,
+   "us": 21,
+   "them": 13
+  },
+  {
+   "week": 12,
+   "date": "2026-11-26T18:00Z",
+   "timeTBD": false,
+   "opp": "DET",
+   "home": false,
+   "neutral": false,
+   "venue": "Ford Field",
+   "city": "Detroit, MI",
+   "final": true,
+   "us": 39,
+   "them": 35
+  },
+  {
+   "week": 13,
+   "date": "2026-12-06T18:00Z",
+   "timeTBD": false,
+   "opp": "JAX",
+   "home": true,
+   "neutral": false,
+   "venue": "Soldier Field",
+   "city": "Chicago, IL",
+   "final": true,
+   "us": 27,
+   "them": 9
+  },
+  {
+   "week": 14,
+   "date": "2026-12-13T18:00Z",
+   "timeTBD": false,
+   "opp": "MIA",
+   "home": false,
+   "neutral": false,
+   "venue": "Hard Rock Stadium",
+   "city": "Miami Gardens, FL",
+   "final": true,
+   "us": 29,
+   "them": 23
+  },
+  {
+   "week": 15,
+   "date": "2026-12-20T01:20Z",
+   "timeTBD": false,
+   "opp": "BUF",
+   "home": false,
+   "neutral": false,
+   "venue": "Highmark Stadium",
+   "city": "Orchard Park, NY",
+   "final": false,
+   "us": null,
+   "them": null
+  },
+  {
+   "week": 16,
+   "date": "2026-12-25T18:00Z",
+   "timeTBD": false,
+   "opp": "GB",
+   "home": true,
+   "neutral": false,
+   "venue": "Soldier Field",
+   "city": "Chicago, IL",
+   "final": false,
+   "us": null,
+   "them": null
+  },
+  {
+   "week": 17,
+   "date": "2027-01-03T21:25Z",
+   "timeTBD": false,
+   "opp": "DET",
+   "home": true,
+   "neutral": false,
+   "venue": "Soldier Field",
+   "city": "Chicago, IL",
+   "final": false,
+   "us": null,
+   "them": null
+  },
+  {
+   "week": 18,
+   "date": "2027-01-10T05:00Z",
+   "timeTBD": true,
+   "opp": "MIN",
+   "home": false,
+   "neutral": false,
+   "venue": "U.S. Bank Stadium",
+   "city": "Minneapolis, MN",
+   "final": false,
+   "us": null,
+   "them": null
+  }
+ ],
+ "teams": {
+  "ARI": {
+   "name": "Arizona Cardinals",
+   "w": 4,
+   "l": 9,
+   "t": 0,
+   "pf": 247,
+   "pa": 388,
+   "rank": 27
+  },
+  "ATL": {
+   "name": "Atlanta Falcons",
+   "w": 3,
+   "l": 10,
+   "t": 0,
+   "pf": 240,
+   "pa": 333,
+   "rank": 29
+  },
+  "BAL": {
+   "name": "Baltimore Ravens",
+   "w": 4,
+   "l": 9,
+   "t": 0,
+   "pf": 297,
+   "pa": 353,
+   "rank": 24
+  },
+  "BUF": {
+   "name": "Buffalo Bills",
+   "w": 11,
+   "l": 2,
+   "t": 0,
+   "pf": 390,
+   "pa": 281,
+   "rank": 2
+  },
+  "CAR": {
+   "name": "Carolina Panthers",
+   "w": 7,
+   "l": 6,
+   "t": 0,
+   "pf": 361,
+   "pa": 354,
+   "rank": 15
+  },
+  "CHI": {
+   "name": "Chicago Bears",
+   "w": 11,
+   "l": 2,
+   "t": 0,
+   "pf": 357,
+   "pa": 264,
+   "rank": 3
+  },
+  "CIN": {
+   "name": "Cincinnati Bengals",
+   "w": 9,
+   "l": 4,
+   "t": 0,
+   "pf": 357,
+   "pa": 271,
+   "rank": 9
+  },
+  "CLE": {
+   "name": "Cleveland Browns",
+   "w": 8,
+   "l": 5,
+   "t": 0,
+   "pf": 255,
+   "pa": 259,
+   "rank": 12
+  },
+  "DAL": {
+   "name": "Dallas Cowboys",
+   "w": 5,
+   "l": 8,
+   "t": 0,
+   "pf": 385,
+   "pa": 387,
+   "rank": 21
+  },
+  "DEN": {
+   "name": "Denver Broncos",
+   "w": 10,
+   "l": 3,
+   "t": 0,
+   "pf": 306,
+   "pa": 269,
+   "rank": 6
+  },
+  "DET": {
+   "name": "Detroit Lions",
+   "w": 10,
+   "l": 3,
+   "t": 0,
+   "pf": 374,
+   "pa": 295,
+   "rank": 4
+  },
+  "GB": {
+   "name": "Green Bay Packers",
+   "w": 7,
+   "l": 6,
+   "t": 0,
+   "pf": 309,
+   "pa": 307,
+   "rank": 17
+  },
+  "HOU": {
+   "name": "Houston Texans",
+   "w": 5,
+   "l": 8,
+   "t": 0,
+   "pf": 314,
+   "pa": 280,
+   "rank": 19
+  },
+  "IND": {
+   "name": "Indianapolis Colts",
+   "w": 4,
+   "l": 9,
+   "t": 0,
+   "pf": 268,
+   "pa": 331,
+   "rank": 25
+  },
+  "JAX": {
+   "name": "Jacksonville Jaguars",
+   "w": 9,
+   "l": 4,
+   "t": 0,
+   "pf": 360,
+   "pa": 223,
+   "rank": 7
+  },
+  "KC": {
+   "name": "Kansas City Chiefs",
+   "w": 9,
+   "l": 4,
+   "t": 0,
+   "pf": 318,
+   "pa": 216,
+   "rank": 8
+  },
+  "LAC": {
+   "name": "Los Angeles Chargers",
+   "w": 2,
+   "l": 12,
+   "t": 0,
+   "pf": 252,
+   "pa": 370,
+   "rank": 31
+  },
+  "LAR": {
+   "name": "Los Angeles Rams",
+   "w": 7,
+   "l": 6,
+   "t": 0,
+   "pf": 296,
+   "pa": 244,
+   "rank": 14
+  },
+  "LV": {
+   "name": "Las Vegas Raiders",
+   "w": 5,
+   "l": 8,
+   "t": 0,
+   "pf": 309,
+   "pa": 381,
+   "rank": 22
+  },
+  "MIA": {
+   "name": "Miami Dolphins",
+   "w": 1,
+   "l": 12,
+   "t": 0,
+   "pf": 202,
+   "pa": 343,
+   "rank": 32
+  },
+  "MIN": {
+   "name": "Minnesota Vikings",
+   "w": 10,
+   "l": 3,
+   "t": 0,
+   "pf": 254,
+   "pa": 201,
+   "rank": 5
+  },
+  "NE": {
+   "name": "New England Patriots",
+   "w": 7,
+   "l": 6,
+   "t": 0,
+   "pf": 291,
+   "pa": 286,
+   "rank": 16
+  },
+  "NO": {
+   "name": "New Orleans Saints",
+   "w": 3,
+   "l": 10,
+   "t": 0,
+   "pf": 279,
+   "pa": 361,
+   "rank": 28
+  },
+  "NYG": {
+   "name": "New York Giants",
+   "w": 7,
+   "l": 5,
+   "t": 1,
+   "pf": 293,
+   "pa": 315,
+   "rank": 13
+  },
+  "NYJ": {
+   "name": "New York Jets",
+   "w": 4,
+   "l": 9,
+   "t": 0,
+   "pf": 266,
+   "pa": 314,
+   "rank": 23
+  },
+  "PHI": {
+   "name": "Philadelphia Eagles",
+   "w": 4,
+   "l": 9,
+   "t": 0,
+   "pf": 244,
+   "pa": 341,
+   "rank": 26
+  },
+  "PIT": {
+   "name": "Pittsburgh Steelers",
+   "w": 8,
+   "l": 5,
+   "t": 0,
+   "pf": 263,
+   "pa": 243,
+   "rank": 11
+  },
+  "SEA": {
+   "name": "Seattle Seahawks",
+   "w": 8,
+   "l": 5,
+   "t": 0,
+   "pf": 314,
+   "pa": 215,
+   "rank": 10
+  },
+  "SF": {
+   "name": "San Francisco 49ers",
+   "w": 13,
+   "l": 1,
+   "t": 0,
+   "pf": 427,
+   "pa": 279,
+   "rank": 1
+  },
+  "TB": {
+   "name": "Tampa Bay Buccaneers",
+   "w": 5,
+   "l": 8,
+   "t": 0,
+   "pf": 296,
+   "pa": 291,
+   "rank": 20
+  },
+  "TEN": {
+   "name": "Tennessee Titans",
+   "w": 2,
+   "l": 11,
+   "t": 0,
+   "pf": 268,
+   "pa": 378,
+   "rank": 30
+  },
+  "WSH": {
+   "name": "Washington Commanders",
+   "w": 6,
+   "l": 6,
+   "t": 1,
+   "pf": 287,
+   "pa": 306,
+   "rank": 18
+  }
+ }
+}
