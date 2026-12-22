@@ -8,7 +8,7 @@ Personal academic website for Nathan A. Didier, served with GitHub Pages.
 - `designs.js`: the footer switcher that flips between the three
 - `content.js`: his background and publications, shared by all three
 - `modern.js`, `bold.js`: behaviour for those two designs
-- `bear-down/`: a hidden football mini-game (click the period in "Nathan A.")
+- `bear-down/`: a hidden football mini-game (click the period in "Nathan A.", or the coral one after "noise" on Modern)
 
 The About and Projects text is written into each of the three HTML files, so change it in all three.
 
