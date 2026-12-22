@@ -180,6 +180,20 @@ function saveProg() {
   PROG.season = DATA.season;
   try { localStorage.setItem(KEY(), JSON.stringify(PROG)); } catch {}
 }
+// All three site designs open this one page, so they share the saved progress. A copy left open
+// elsewhere (another tab, or a page restored by the Back button) catches up here before it can
+// save old progress over new, or bring back games that were cleared.
+function syncProg() {
+  if (!DATA || !PROG) return;
+  const was = JSON.stringify(PROG);
+  PROG = loadProg({ prog: PROG });
+  if (JSON.stringify(PROG) === was || G.state !== 'menu') return;
+  if (ui.querySelector('[data-a="season"]')) title();
+  else if (ui.querySelector('[data-a="game"]')) gameList();
+}
+addEventListener('storage', syncProg);
+addEventListener('pageshow', syncProg);
+addEventListener('focus', syncProg);
 const beaten = g => PROG.beaten.includes(g.week);
 const unbeatenCount = () => DATA.games.filter(g => !beaten(g)).length;
 const sbUnlocked = () => unbeatenCount() <= T.allowedUnbeaten;
@@ -257,6 +271,8 @@ ui.addEventListener('click', e => {
     season: () => { G.mode = 'season'; PROG.run >= DATA.games.length ? toSuperBowl() : card(DATA.games[PROG.run]); },
     restart: () => { PROG.run = 0; saveProg(); G.mode = 'season'; card(DATA.games[0]); },
     pick: () => gameList(),
+    clear: () => confirmClear(),
+    clearyes: () => { PROG = { beaten: [], run: 0, sbWon: false }; saveProg(); gameList(); },
     help: () => help(),
     title: () => title(),
     game: () => { G.mode = 'pick'; card(v === 'SB' ? superBowlGame() : DATA.games.find(g => String(g.week) === v)); },
@@ -323,8 +339,16 @@ function gameList(focusWeek) {
     <span class="res">${open ? esc(when(sb)) : 'Locked'}</span>${balls(sb)}<span class="st">${PROG.sbWon ? 'WON' : open ? '' : unbeatenCount() - T.allowedUnbeaten + ' left'}</span></button>`);
   show(`<h2>${esc(DATA.season)} SCHEDULE</h2><p>Real results and current rank (#1 is toughest). Pick any game.</p>
     <div class="list">${rows.join('')}</div>
-    <div class="btns"><button class="b" data-a="title">Back</button></div>`, title,
+    <div class="btns"><button class="b" data-a="title">Back</button><button class="b" data-a="clear">RESTART ALL GAMES</button></div>`, title,
     focusWeek != null ? `[data-v="${focusWeek}"]` : null);
+}
+
+function confirmClear() {
+  const n = PROG.beaten.length;
+  show(`<h2>RESTART ALL GAMES?</h2>
+    <p class="big">This clears ${n ? `the ${n} game${n === 1 ? '' : 's'} you have beaten${PROG.sbWon ? ', your Super Bowl win' : ''} and your place in the season` : 'your place in the season'}.</p>
+    <p>It can't be undone.</p>
+    <div class="btns"><button class="b" data-a="pick">Keep my progress</button><button class="b go" data-a="clearyes">Restart all games</button></div>`, () => gameList());
 }
 
 function card(g) {

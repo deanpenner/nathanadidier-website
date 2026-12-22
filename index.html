@@ -4,369 +4,272 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nathan A. Didier</title>
-<meta name="claude:search" content="Personal academic website for a PhD student who builds data science tools for wearable alcohol biosensors. Classic brown header with gold rules and serif type over a cream page, with About, Publications and Projects tabs, a vertical career timeline and a featured project. A hidden football mini-game opens from the header.">
+<meta name="description" content="Nathan A. Didier is a PhD student in Behavioral and Social Health Sciences at Brown University who turns wearable alcohol biosensor data into information researchers and clinicians can act on.">
+<link rel="canonical" href="https://nathanadidier.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:light dark;
-  --brown:#4E3629;--brown-2:#3F2A1F;
-  --gold:#C9A86A;
-  --bg:light-dark(#F7F3EC,#1C1511);
-  --panel:light-dark(#EDE4D6,#261C16);
-  --card:light-dark(#FFFDF9,#221913);
-  --ink:light-dark(#241A13,#F1E9DC);
-  --soft:light-dark(#4F4238,#CBBDA8);
-  --link:light-dark(#6B4A2B,#E0C48F);
-  --rule:light-dark(#CDBFA9,#4A3A2E);
-  --hair:light-dark(#E5DACA,#3A2D24);
-  --serif:'Cormorant Garamond',Georgia,serif;
+  color-scheme:light;
+  --bg:#F4F1EA;--card:#FBFAF6;
+  --ink:#16181D;--soft:#565A63;--line:#D9D4C7;
+  --accent:#E4572E;--teal:#2A7F7A;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
 }
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 'EB Garamond',Garamond,Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{color:var(--ink)}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.03em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--soft);text-transform:uppercase}
 
 /* Header */
-header{background:var(--brown);color:#F5EFE4;text-align:center}
-.mast{max-width:1000px;margin:0 auto;padding:clamp(56px,9vw,88px) 24px clamp(44px,7vw,64px)}
-.orn{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:28px}
-.orn i{width:96px;border-top:1px solid var(--gold)}
-.orn b{width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
-h1{font-size:clamp(48px,8.5vw,112px);line-height:1;letter-spacing:.01em}
-#dot{background:none;border:0;padding:0 .02em;margin:0;font:inherit;letter-spacing:inherit;color:inherit;line-height:inherit;cursor:pointer;transition:color .3s}
-#dot:hover,#dot:focus-visible{color:var(--gold)}
-.kick{margin:20px 0 0;font-size:clamp(13px,1.7vw,17px);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-.tag{margin:28px auto 0;max-width:680px;font:italic 500 clamp(22px,3vw,30px)/1.35 var(--serif);color:#E6DCCB}
+header{position:relative;padding-top:28px;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top .mono b{color:var(--accent);font-weight:500}
+.who{margin:clamp(40px,6vw,72px) 0 0;font-size:clamp(24px,2.6vw,36px);font-weight:700;line-height:1.1;letter-spacing:-.02em;position:relative;z-index:1}
+h1 em{font-style:normal;color:var(--accent)}
+h1{margin-top:20px;font-size:clamp(56px,10.4vw,152px);line-height:.88;letter-spacing:-.05em;position:relative;z-index:1}
+#dot{all:unset;cursor:pointer;color:var(--accent)}
+#dot:focus-visible{outline:3px solid var(--accent)}
+.sub{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:32px;position:relative;z-index:1}
+.sub p{grid-column:1/span 6;margin:0;font-size:clamp(19px,2vw,24px);line-height:1.4;font-weight:500}
+.sub .mono{grid-column:9/span 4;align-self:end;line-height:1.6}
+.curve{display:block;width:100%;height:clamp(120px,16vw,220px);margin-top:24px}
+.curve path.sig{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round;stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 2.4s ease-out .2s forwards}
+.curve path.fill{fill:var(--accent);opacity:.08}
+.curve line{stroke:var(--ink);stroke-width:1}
+.curve .grid line{stroke:var(--line)}
+.curve text{font:11px var(--mono);fill:var(--soft)}
+@keyframes draw{to{stroke-dashoffset:0}}
 
-/* Tabs */
-nav.tabs{position:sticky;top:0;z-index:5;background:var(--brown);border-bottom:3px double var(--gold)}
-.tabs div{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;justify-content:center}
-.tabs a{flex:0 1 200px;display:grid;place-items:center;min-height:56px;padding:0 12px;color:#F5EFE4;text-decoration:none;font-size:clamp(14px,1.8vw,18px);font-weight:500;letter-spacing:.16em;text-transform:uppercase;border-top:3px solid transparent;transition:background .2s,color .2s}
-.tabs a:hover{background:var(--brown-2)}
-.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);border-top-color:var(--gold)}
+/* Segmented nav */
+nav.seg{position:sticky;top:0;z-index:5;background:var(--bg);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+nav.seg .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+nav.seg a{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 20px;text-decoration:none;font-weight:700;font-size:18px;border-left:1px solid var(--ink)}
+nav.seg a:last-child{border-right:1px solid var(--ink)}
+nav.seg a span{font:13px var(--mono);color:var(--soft)}
+nav.seg a:hover{background:var(--card)}
+nav.seg a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav.seg a[aria-current=page] span{color:var(--accent)}
 
 /* Sections */
-main section{animation:fade .35s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.wrap{max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,80px) 24px clamp(56px,8vw,88px)}
-.row{display:flex;flex-wrap:wrap;gap:16px 48px}
-.row+.row{margin-top:72px;padding-top:40px;border-top:1px solid var(--ink)}
-.row>h2{flex:1 1 240px;font-size:44px;line-height:1.1}
-.row>.body{flex:3 1 520px;max-width:760px}
-.body p{margin:0 0 16px}
-.eyebrow{margin:0 0 14px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--link);font-weight:600}
+main.wrap{padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(72px,8vw,112px)}
+section{animation:in .3s ease}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.g+.g{margin-top:96px}
+.g>.h{grid-column:1/span 4}
+.g>.b{grid-column:5/span 8}
+.h h2{font-size:clamp(32px,3.4vw,44px);line-height:1.05;margin-top:10px}
+p{margin:0 0 16px}
+.lead{font-size:22px;line-height:1.5;font-weight:500}
+.soft{color:var(--soft)}
 
-/* Research focus */
-.focus{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
-.focus li{border-top:2px solid var(--brown);padding-top:14px;font-size:17px;line-height:1.5;color:var(--soft)}
-:root[data-theme=dark] .focus li{border-top-color:var(--gold)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .focus li{border-top-color:var(--gold)}}
-.focus b{display:block;font:600 23px/1.2 var(--serif);color:var(--ink);margin-bottom:6px}
-
-/* Timeline */
-.tl{list-style:none;margin:0;padding:6px 0 0 8px;font-size:17px;line-height:1.5}
-.tl li{position:relative;padding:0 0 36px 36px;border-left:1px solid var(--rule)}
-.tl li:last-child{border-left-color:transparent;padding-bottom:0}
-.tl li::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;background:var(--gold);transform:rotate(45deg)}
-.tl .yr{margin:0 0 2px;font-weight:600;color:var(--link)}
-.tl h3{font-size:26px;font-weight:600;line-height:1.2}
-.tl .role{margin:2px 0 6px;font-style:italic}
-.tl .note{margin:0;color:var(--soft)}
-
-/* Contact */
-.contact{display:flex;flex-wrap:wrap;gap:32px 56px}
-.contact>div{flex:1 1 280px}
-.mail{font:500 clamp(24px,3vw,32px)/1.2 var(--serif);color:var(--ink);overflow-wrap:anywhere}
-.addr{margin:10px 0 0;font-size:17px;color:var(--soft)}
-.links{flex:1 1 240px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;font-size:17px;align-content:start}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:140px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:2px solid var(--ink)}
+.tl h3{font-size:22px;letter-spacing:-.02em}
+.tl .r{margin:2px 0 6px;font-weight:500}
+.tl .n{margin:0;color:var(--soft);font-size:16px}
+.links{display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px;margin:28px 0 0;padding:0;list-style:none}
+.links a{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
+.links a::after{content:"↗";color:var(--accent)}
+.mail{font-size:clamp(24px,3vw,36px);font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
 
 /* Publications */
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
-.feat article{border-top:3px solid var(--brown);padding-top:24px;display:flex;flex-direction:column;gap:12px}
-:root[data-theme=dark] .feat article{border-top-color:var(--gold)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .feat article{border-top-color:var(--gold)}}
-.feat .yr{margin:0;font-weight:600;color:var(--link);font-size:17px}
-.feat h3{font-size:27px;font-weight:600;line-height:1.2}
-.feat p{margin:0;font-size:17px;color:var(--soft)}
-.feat a{font-size:17px;font-weight:500;margin-top:auto}
-.all{margin-top:72px;border:1px solid var(--rule);background:var(--card)}
-.all header{all:unset;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:18px 24px;border-bottom:1px solid var(--rule);background:var(--panel)}
-.all h2{font-size:26px;font-weight:600}
-.all ul{margin:0;padding:0;list-style:none}
-.all li{display:flex;gap:24px;padding:16px 24px;border-bottom:1px solid var(--hair)}
-.all li:last-child{border-bottom:0}
-.all li>span{flex:0 0 48px;font-weight:600;color:var(--link);font-size:17px}
-.all li a{font-weight:500;color:var(--ink)}
-.all li p{margin:0;font-size:16px;color:var(--soft)}
-.all li p.t{font-size:inherit;color:var(--ink);font-weight:500}
-.all li b{color:var(--ink);font-weight:600}
-.list{max-height:460px;overflow-y:auto;overscroll-behavior:contain}
-.all .count{font-size:16px;font-weight:400;color:var(--soft)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink);margin:32px 0 96px}
+.feat article{padding:28px;display:flex;flex-direction:column;gap:12px;background:var(--card)}
+.feat article+article{border-left:1px solid var(--ink)}
+.feat h3{font-size:23px;line-height:1.15;letter-spacing:-.02em}
+.feat p{margin:0;font-size:15px;color:var(--soft)}
+.feat a{margin-top:auto;font-weight:700;font-size:15px}
+.feat .mono b{color:var(--accent);font-weight:500}
+.all{list-style:none;margin:0;padding:0}
+.all li{display:grid;grid-template-columns:80px 1fr 140px;gap:20px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+#all.short li:nth-child(n+7),#all.short .au{display:none} /* short view: newest six, no author lists */
+#more{margin-top:16px;min-height:44px;padding:0 20px;border:2px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+#more:hover{background:var(--ink);color:var(--bg)}
+.all li:first-child{border-top:2px solid var(--ink)}
+.all .ti{margin:0;font-weight:700;font-size:15px;color:var(--ink)}
+.all p{margin:0;color:var(--soft)}
+.all b{color:var(--ink)}
+.all .k{text-align:right}
+.all .k.abs{color:var(--teal)}
 
 /* Projects */
-.proj{background:var(--panel);border-bottom:1px solid var(--rule)}
-.proj .wrap{display:flex;flex-wrap:wrap;gap:56px}
-.proj .main{flex:3 1 480px}
-.proj h2{font-size:clamp(48px,7vw,64px);line-height:1}
-.proj .sub{margin:8px 0 24px;font:italic 500 22px/1.3 var(--serif);color:var(--soft)}
-.proj .lede{margin:0 0 32px;max-width:640px}
-.steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:24px;font-size:17px;line-height:1.5}
-.steps li{border-top:2px solid var(--brown);padding-top:12px}
-.steps li.next{border-top:2px dashed var(--link)}
-.steps b{display:block;font-weight:600}
-.steps li.next b{color:var(--link)}
-.proj .code{margin:32px 0 0;font-size:17px}
-.stat{flex:1 1 260px;background:var(--brown);color:#F5EFE4;padding:40px 36px;display:flex;flex-direction:column;justify-content:center}
-.stat strong{font:500 clamp(80px,10vw,112px)/.9 var(--serif);color:var(--gold)}
-.stat p{margin:16px 0 0;font-size:16px;color:#E6DCCB}
-.proj .more .wrap{display:block}
-.more{background:var(--bg);border-top:1px solid var(--rule)}
-.pcard{display:flex;flex-wrap:wrap;gap:32px 56px;border-top:3px solid var(--brown);padding-top:28px}
-.pcard>div{flex:3 1 420px;max-width:680px}
-.pcard h3{font-size:clamp(30px,4vw,40px);line-height:1.1}
-.pcard .sub{margin:6px 0 18px;font-size:18px}
-.pcard p{margin:0 0 20px}
-.facts{flex:1 1 220px;list-style:none;margin:0;padding:0;display:grid;gap:18px;align-content:start}
-.facts li{border-left:2px solid var(--gold);padding-left:16px;font-size:16px;color:var(--soft)}
-.facts strong{display:block;font:500 40px/1 var(--serif);color:var(--ink)}
+.proj-top{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.proj-top .n{grid-column:1/span 8}
+.proj-top h2{font-size:clamp(72px,12vw,176px);line-height:.85;letter-spacing:-.06em}
+.proj-top .stat{grid-column:9/span 4;border-left:4px solid var(--accent);padding-left:20px}
+.stat strong{display:block;font-size:clamp(56px,6vw,88px);line-height:.9;font-weight:800;color:var(--accent);letter-spacing:-.04em}
+.stat p{margin:10px 0 0;font-size:15px;color:var(--soft)}
+.track{position:relative;list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.track::before{content:"";position:absolute;left:0;right:0;top:7px;border-top:2px solid var(--ink)}
+.track li{position:relative;padding-top:32px;font-size:15px;color:var(--soft);line-height:1.45}
+.track li::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;background:var(--ink);border-radius:50%}
+.track li.next::before{background:var(--accent)}
+.track b{display:block;font:500 13px var(--mono);color:var(--ink);margin-bottom:4px}
+.track li.next b{color:var(--accent)}
+.codecard{margin-top:96px;background:var(--ink);color:var(--bg);padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.codecard>div{grid-column:1/span 7}
+.codecard h3{font-size:clamp(28px,3vw,38px);line-height:1.1;letter-spacing:-.02em;margin:10px 0}
+.codecard .mono{color:#A9A69C}
+.codecard p{color:#D7D3C8}
+.codecard a{color:#fff}
+.codecard ul{grid-column:9/span 4;list-style:none;margin:0;padding:0;display:grid;gap:20px;align-content:start}
+.codecard li{border-top:1px solid #3A3D44;padding-top:12px;font-size:14px;color:#A9A69C}
+.codecard strong{display:block;font-size:40px;line-height:1;font-weight:800;color:#fff;letter-spacing:-.03em}
+footer{border-top:1px solid var(--ink)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding-top:16px;padding-bottom:20px}
 
-footer{background:var(--brown);color:#D6CAB6}
-footer div{max-width:1200px;margin:0 auto;padding:28px 24px;font-size:14px}
-
-/* Easter egg */
-#game{position:fixed;inset:0;z-index:50;background:rgba(20,12,8,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
-#game[hidden]{display:none}
-#game .bar{width:min(1100px,100%);display:flex;justify-content:flex-end}
-#game button{min-height:44px;padding:0 18px;border:1px solid var(--gold);background:var(--brown);color:#F5EFE4;font-size:16px;letter-spacing:.08em}
-#game button:hover{background:var(--brown-2)}
-#game iframe{width:min(1100px,100%,calc((100dvh - 250px) * 1.78));height:calc(100dvh - 76px);border:0;border-radius:12px;background:#060d1a}
-
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (max-width:600px){.tabs div{padding:0 8px}.tabs a{flex:1 1 auto;padding:0 6px;font-size:13px;letter-spacing:.08em}.row>h2{font-size:36px}.tl li{padding-left:28px}.links{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.curve path.sig{stroke-dashoffset:0}}
+@media (max-width:860px){
+  .sub p,.sub .mono,.g>.h,.g>.b,.proj-top .n,.proj-top .stat,.codecard>div,.codecard ul{grid-column:1/-1}
+  .feat{grid-template-columns:1fr}.feat article+article{border-left:0;border-top:1px solid var(--ink)}
+  .all li{grid-template-columns:56px 1fr}.all .k{display:none}
+  .track{grid-template-columns:1fr 1fr}.track::before{display:none}
+  .tl li{grid-template-columns:1fr;gap:4px}
+  nav.seg a{padding:0 10px;font-size:15px}nav.seg a span{display:none}
+  .links{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="mast">
-    <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
-    <h1>Nathan A<button id="dot" type="button" aria-label="Play a hidden game">.</button> Didier</h1>
-    <p class="kick">PhD student · Behavioral and Social Health Sciences</p>
-    <p class="tag">Turning wearable alcohol biosensor data into information researchers and clinicians can act on.</p>
+  <div class="wrap">
+    <div class="top">
+      <span class="mono"><b>●</b> Brown University · Providence, RI</span>
+      <a class="mono" href="mailto:nathan_didier@brown.edu" style="text-decoration:none">nathan_didier@brown.edu</a>
+    </div>
+    <p class="who">Nathan A<button id="dot" type="button" aria-label="Play a hidden game">.</button> Didier</p>
+    <h1>Signal from noise<em>.</em></h1>
+    <div class="sub">
+      <p>Turning wearable alcohol biosensor data into information researchers and clinicians can act on.</p>
+      <span class="mono">PhD student<br>Behavioral and Social Health Sciences</span>
+    </div>
   </div>
+  <svg class="curve" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+    <g class="grid"><line x1="0" y1="50" x2="1200" y2="50"/><line x1="0" y1="100" x2="1200" y2="100"/><line x1="0" y1="150" x2="1200" y2="150"/></g>
+    <path class="fill" d="M0,190 L120,190 C170,190 190,186 220,150 C250,110 270,60 300,58 C340,56 380,120 440,165 C480,190 520,190 560,190 L700,190 C740,190 760,150 790,110 C810,80 830,72 850,90 C870,108 880,60 905,52 C940,42 980,130 1040,172 C1080,190 1120,190 1200,190 L1200,200 L0,200Z"/>
+    <path class="sig" d="M0,190 L120,190 C170,190 190,186 220,150 C250,110 270,60 300,58 C340,56 380,120 440,165 C480,190 520,190 560,190 L700,190 C740,190 760,150 790,110 C810,80 830,72 850,90 C870,108 880,60 905,52 C940,42 980,130 1040,172 C1080,190 1120,190 1200,190"/>
+    <line x1="0" y1="199.5" x2="1200" y2="199.5"/>
+  </svg>
 </header>
 
-<nav class="tabs" aria-label="Sections">
-  <div>
-    <a href="#about">About</a>
-    <a href="#publications">Publications</a>
-    <a href="#projects">Projects</a>
+<nav class="seg" aria-label="Sections">
+  <div class="wrap">
+    <a href="#about" data-view="about">About <span>01</span></a>
+    <a href="#publications" data-view="publications">Publications <span>02</span></a>
+    <a href="#projects" data-view="projects">Projects <span>03</span></a>
   </div>
 </nav>
 
-<main>
-
+<main class="wrap">
 <section id="v-about" aria-label="About">
-  <div class="wrap">
-    <div class="row">
-      <h2>About</h2>
-      <div class="body">
-        <p>I build data science tools for alcohol research. My main focus is transdermal alcohol concentration (TAC) from wrist-worn biosensors: cleaning a noisy signal and turning it into drinking events that researchers and clinicians can trust.</p>
-        <p>I spent five years in Andrea King’s Clinical Addictions Research Laboratory at the University of Chicago, first running alcohol challenge sessions and then as the lab’s data scientist. There I wrote the Skyn Data Manager, which corrects TAC artifacts and uses machine learning to detect drinking. I earned an MS in Biomedical Informatics while I worked there.</p>
-        <p>At Brown I am advised by Rachel Gunn and Jennifer Merrill. I am developing that pipeline into MAPTAC for outpatient care. I also study perceived impairment: why heavy drinkers often feel less impaired than they are.</p>
-      </div>
+  <div class="g">
+    <div class="h"><span class="mono">01 / About</span><h2>Clean signal, trusted events.</h2></div>
+    <div class="b">
+      <p class="lead">I build data science tools for alcohol research. My main focus is transdermal alcohol concentration (TAC) from wrist-worn biosensors: cleaning a noisy signal and turning it into drinking events that researchers and clinicians can trust.</p>
+      <p class="soft">I spent five years in Andrea King’s Clinical Addictions Research Laboratory at the University of Chicago, first running alcohol challenge sessions and then as the lab’s data scientist. There I wrote the Skyn Data Manager, which corrects TAC artifacts and uses machine learning to detect drinking. I earned an MS in Biomedical Informatics while I worked there.</p>
+      <p class="soft">At Brown I am advised by Rachel Gunn and Jennifer Merrill. I am developing that pipeline into MAPTAC for outpatient care. I also study perceived impairment: why heavy drinkers often feel less impaired than they are.</p>
     </div>
-
-    <div class="row">
-      <h2>Background</h2>
-      <div class="body">
-        <ol class="tl" id="tl"></ol>
-      </div>
-    </div>
-
-    <div class="row">
-      <h2>Contact</h2>
-      <div class="body contact">
-        <div>
-          <a class="mail" href="mailto:nathan_didier@brown.edu">nathan_didier@brown.edu</a>
-          <p class="addr">Center for Alcohol and Addiction Studies<br>Brown University · Providence, Rhode Island</p>
-        </div>
-        <nav class="links" aria-label="Profiles">
-          <a href="https://scholar.google.com/citations?user=Z4-xF9QAAAAJ">Google Scholar</a>
-          <a href="https://www.linkedin.com/in/nathan-didier-383498112/">LinkedIn</a>
-          <a href="https://github.com/ndidier3/">GitHub</a>
-          <a href="https://orcid.org/0009-0002-0279-9314">ORCID</a>
-          <a href="https://www.researchgate.net/scientific-contributions/Nathan-Didier-2188655918">ResearchGate</a>
-          <a href="https://i4sud.com/people/nathan-didier/">I4SUD profile</a>
-          <a href="https://bss.sph.brown.edu/people/current-doctoral-students">Brown department page</a>
-          <a href="https://sites.brown.edu/pacelab/">PACE Lab</a>
-        </nav>
-      </div>
+  </div>
+  <div class="g">
+    <div class="h"><span class="mono">Background</span><h2>2015 → now</h2></div>
+    <div class="b"><ol class="tl" id="tl"></ol></div>
+  </div>
+  <div class="g">
+    <div class="h"><span class="mono">Contact</span><h2>Say hello.</h2></div>
+    <div class="b">
+      <a class="mail" href="mailto:nathan_didier@brown.edu">nathan_didier@brown.edu</a>
+      <p class="soft" style="margin-top:8px">Center for Alcohol and Addiction Studies · Brown University · Providence, Rhode Island</p>
+      <ul class="links" id="links"></ul>
     </div>
   </div>
 </section>
 
 <section id="v-publications" aria-label="Publications" hidden>
-  <div class="wrap">
-    <p class="eyebrow">Selected work</p>
-    <h2 style="font-size:44px;line-height:1.1;margin-bottom:36px">Top publications</h2>
-    <div class="feat" id="feat"></div>
-
-    <div class="all">
-      <header>
-        <h2>All publications <span class="count" id="count"></span></h2>
-        <a href="https://scholar.google.com/citations?user=Z4-xF9QAAAAJ" style="font-size:16px;font-weight:500">Full list on Google Scholar</a>
-      </header>
-      <div class="list" tabindex="0" aria-label="All publications, scrollable"><ul id="all"></ul></div>
-    </div>
+  <span class="mono">02 / Publications</span>
+  <h2 style="font-size:clamp(40px,5vw,64px);line-height:1;margin-top:10px">Selected work</h2>
+  <div class="feat" id="feat"></div>
+  <div class="g" style="margin-top:0">
+    <div class="h"><span class="mono">Full record</span><h2>All publications</h2><p class="soft" id="count" style="margin-top:12px"></p><a href="https://scholar.google.com/citations?user=Z4-xF9QAAAAJ" style="font-weight:700">Google Scholar ↗</a></div>
+    <div class="b"><ul class="all short" id="all"></ul><button type="button" id="more" aria-expanded="false" aria-controls="all"></button></div>
   </div>
 </section>
 
-<section id="v-projects" aria-label="Projects" class="proj" hidden>
-  <div class="wrap">
-    <div class="main">
-      <p class="eyebrow">Signature project</p>
-      <h2>MAPTAC</h2>
-      <p class="sub">Monitoring and Processing Tool for Alcohol Concentration</p>
-      <p class="lede">A web-based tool that reads wrist-worn biosensor data and flags likely drinking days, accounting for device non-wear and false-positive signals. The goal is to help providers spot lapses sooner and rely less on self-report. Built with fellow Brown PhD student Michael Onu in the 2026 Innovations for Substance Use Disorders (I4SUD) cohort.</p>
-      <ol class="steps">
-        <li><b>2021–24</b>Skyn Data Manager at Chicago</li>
-        <li><b>2023</b>TAC machine learning paper</li>
-        <li><b>2025</b>Non-wear algorithm, <i>Sci. Reports</i></li>
-        <li><b>2026</b>Renamed MAPTAC; I4SUD</li>
-        <li class="next"><b>Next</b>Real-time detection in outpatient care</li>
-      </ol>
-    </div>
-    <div class="stat">
-      <strong>94%</strong>
-      <p>of drinking days detected in an outpatient alcohol use disorder sample</p>
+<section id="v-projects" aria-label="Projects" hidden>
+  <span class="mono">03 / Signature project</span>
+  <div class="proj-top">
+    <div class="n"><h2>MAPTAC</h2><p class="mono" style="margin-top:16px">Monitoring and Processing Tool for Alcohol Concentration</p></div>
+    <div class="stat"><strong>94%</strong><p>of drinking days detected in an outpatient alcohol use disorder sample</p></div>
+  </div>
+  <div class="g" style="margin-top:48px">
+    <div class="b" style="grid-column:1/span 8">
+      <p class="lead">A web-based tool that reads wrist-worn biosensor data and flags likely drinking days, accounting for device non-wear and false-positive signals.</p>
+      <p class="soft">The goal is to help providers spot lapses sooner and rely less on self-report. Built with fellow Brown PhD student Michael Onu in the 2026 Innovations for Substance Use Disorders (I4SUD) cohort.</p>
     </div>
   </div>
-  <div class="more">
-    <div class="wrap">
-      <p class="eyebrow">Open code</p>
-      <article class="pcard">
-        <div>
-          <h3>Non-wear algorithm for the BACtrack Skyn</h3>
-          <p class="sub">Python · CC BY-NC 4.0 · Zenodo, 2025</p>
-          <p>Training code for the random forest model that tells when a Skyn biosensor is off the wrist. In testing it beat every fixed temperature cutoff from 25 to 30 °C, the usual way labs flag non-wear. Released with the <i>Scientific Reports</i> paper.</p>
-          <a href="https://zenodo.org/records/16914785">View the code on Zenodo</a>
-        </div>
-        <ul class="facts">
-          <li><strong>0.96</strong>sensitivity for non-wear</li>
-          <li><strong>0.99</strong>specificity for wear</li>
-          <li><strong>1.6 h</strong>daily non-wear found in the field</li>
-        </ul>
-      </article>
+  <ol class="track">
+    <li><b>2021–24</b>Skyn Data Manager at Chicago</li>
+    <li><b>2023</b>TAC machine learning paper</li>
+    <li><b>2025</b>Non-wear algorithm, <i>Sci. Reports</i></li>
+    <li><b>2026</b>Renamed MAPTAC; I4SUD</li>
+    <li class="next"><b>Next</b>Real-time detection in outpatient care</li>
+  </ol>
+  <article class="codecard">
+    <div>
+      <span class="mono">Open code · Python · CC BY-NC 4.0 · Zenodo, 2025</span>
+      <h3>Non-wear algorithm for the BACtrack Skyn</h3>
+      <p>Training code for the random forest model that tells when a Skyn biosensor is off the wrist. In testing it beat every fixed temperature cutoff from 25 to 30 °C, the usual way labs flag non-wear. Released with the <i>Scientific Reports</i> paper.</p>
+      <a href="https://zenodo.org/records/16914785">View the code on Zenodo ↗</a>
     </div>
-  </div>
+    <ul>
+      <li><strong>0.96</strong>sensitivity for non-wear</li>
+      <li><strong>0.99</strong>specificity for wear</li>
+      <li><strong>1.6 h</strong>daily non-wear found in the field</li>
+    </ul>
+  </article>
 </section>
-
 </main>
+<footer><div class="wrap mono"><span>© 2026 Nathan A. Didier</span><nav id="designs" aria-label="Site design"></nav></div></footer>
 
-<footer><div>© 2026 Nathan A. Didier</div></footer>
-
-<div id="game" hidden role="dialog" aria-modal="true" aria-label="Bear Down Run">
-  <div class="bar"><button id="close" type="button">Back to the site</button></div>
-  <iframe id="frame" title="Bear Down Run"></iframe>
-</div>
-
+<script src="content.js"></script>
+<script src="designs.js"></script>
+<script src="modern.js"></script>
 <script>
 {
-const timeline = [
-  ['2026', 'I4SUD cohort', 'Innovations for Substance Use Disorders', 'Developing MAPTAC with fellow Brown PhD student Michael Onu.'],
-  ['2024 – present', 'Brown University', 'PhD, Behavioral and Social Health Sciences', 'Advised by Rachel Gunn and Jennifer Merrill; member of the PACE Lab, Center for Alcohol and Addiction Studies.'],
-  ['2019 – 2024', 'University of Chicago', 'Data Scientist (2021–24) · Research Technician (2019–21), Clinical Addictions Research Laboratory', 'Five years in Andrea King’s lab studying alcohol and nicotine use. Started by running alcohol challenge sessions, then built the lab’s tools for data management, visualization and analysis, including the Skyn Data Manager.'],
-  ['2020 – 2021', 'University of Chicago', 'MS, Biomedical Informatics', 'Completed through the Graham School while working in the lab. Returned as a part-time graduate teaching assistant, 2022–24.'],
-  ['2015 – 2019', 'Wheaton College', 'BA, Chemistry', 'Research assistant in psychophysics and neuroscience labs, and a teaching assistant, 2018–19.']
-];
-
-const pubs = [
-  { y: '2026', t: 'Day-level negative outcomes of failed control over drinking', a: 'JE Merrill, BL Berey, ER Aston, HK Boyle, OA Belitsos, N Didier', v: 'Journal of Psychopathology and Clinical Science 135(6), 832' },
-  { y: '2026', t: 'Detecting alcohol sensor non-wear from laboratory to field: lab-based machine learning and field-based adherence in non-treatment and treatment samples', a: 'N Didier, D Fridberg, J Merrill, A King, N Barnett, E Polley, R Gunn', v: 'Alcohol: Clinical & Experimental Research 50, 81', abs: 1 },
-  { y: '2026', t: 'Comprehensive examination of the impact of simultaneous alcohol and cannabis use on transdermal alcohol concentration and alcohol consequences: results from the field', a: 'R Gunn, A Sokolovsky, N Didier, L Howe, J Metrik', v: 'Alcohol: Clinical & Experimental Research 50, 55', abs: 1 },
-  { y: '2025', t: 'Development of an alcohol biosensor non-wear algorithm: laboratory-based machine learning and field-based deployment', a: 'NA Didier, RL Gunn, AC King, EC Polley, JE Merrill, NP Barnett, DJ Fridberg', v: 'Scientific Reports 15, 31154', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12375727/', tag: 'First author', note: 'A random forest model detects non-wear with 0.96 sensitivity and 0.99 specificity, then holds up in a four-week field study.' },
-  { y: '2025', t: 'Quality control and feature assessment of real-world transdermal alcohol concentration curves', a: 'N Didier, R Gunn, B Berey, T Souza, N Barnett, J Merrill', v: 'Alcohol: Clinical & Experimental Research 49', abs: 1 },
-  { y: '2025', t: 'Across the spectrum: acute alcohol responses in young adults with mild, moderate, and severe alcohol use disorder', a: 'R Thomas, NA Didier, RK Nordgren, LE Robinson, A Vena, AC King', v: 'Drug and Alcohol Dependence 271, 112629' },
-  { y: '2025', t: 'Real-time assessment of alcohol reward, stimulation, and negative affect in individuals with and without alcohol use disorder and depressive disorders', a: 'AC King, AM Fischer, JF Cursio, NA Didier, Z Lee, DJ Fridberg', v: 'American Journal of Psychiatry 182(2), 187–197', u: 'https://psychiatryonline.org/doi/10.1176/appi.ajp.20240069' },
-  { y: '2025', t: 'The eyes have it: alcohol-induced eye movement impairment and perceived impairment in older adults with and without alcohol use disorder', a: 'N Didier, D Cao, AC King', v: 'Alcohol: Clinical & Experimental Research 49(2), 437–447', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11828972/' },
-  { y: '2024', t: 'Combination treatment with varenicline and nicotine patch on smoking cessation outcomes in heavy drinkers at 26-week follow-up', a: 'LE Robinson, N Didier, R Thomas, A Vena, A King', v: 'Journal of Clinical Psychopharmacology 44(4), 362' },
-  { y: '2024', t: 'Signal processing and machine learning with transdermal alcohol concentration to predict natural environment alcohol consumption', s: 'Signal processing and machine learning with transdermal alcohol concentration', a: 'NA Didier, AC King, EC Polley, DJ Fridberg', v: 'Experimental & Clinical Psychopharmacology 32(2), 245', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10984798', tag: 'First author', note: 'Artifact correction lifts accuracy by about 10%, and models classify 97% of real-world drinking episodes. The groundwork for MAPTAC.' },
-  { y: '2023', t: 'The eyes have it: alcohol-induced impairment in saccadic and smooth pursuit eye movements and perception of impairment in older adults with and without alcohol use disorder', a: 'A King, N Didier, D Cao', v: 'Neuropsychopharmacology 48, 453–454', abs: 1 },
-  { y: '2023', t: 'Tolerance to the psychomotor effects of alcohol varies with age and drinking phenotype', a: 'LE Robinson, N Didier, R Thomas, AC King', v: 'Alcoholism: Clinical & Experimental Research 47, 541', abs: 1 },
-  { y: '2023', t: 'The pressure is on: cardiovascular responses to alcohol across drinking phenotypes and age groups', a: 'R Thomas, N Didier, LE Robinson, AC King', v: 'Alcoholism: Clinical & Experimental Research 47, 219', abs: 1 },
-  { y: '2023', t: 'Holding your liquor: comparison of alcohol-induced psychomotor impairment in drinkers with and without alcohol use disorder', a: 'N Didier, A Vena, AR Feather, JE Grant, AC King', v: 'Alcohol: Clinical & Experimental Research 47(6), 1156–1166', u: 'https://onlinelibrary.wiley.com/doi/10.1111/acer.15080', tag: 'First author · Covered by CNN', note: 'At the doses they usually drink, people with AUD are clearly impaired, despite claims of high tolerance.' },
-  { y: '2022', t: 'Subjective alcohol responses in drinkers with depressive affective disorder using high-resolution ecological momentary assessment', a: 'AC King, A Vena, Z Lee, A Fischer, N Didier, D Cao, D Fridberg', v: 'Alcoholism: Clinical & Experimental Research 46, 57A', abs: 1 },
-  { y: '2021', t: 'Effects of visual exposure to IQOS use on smoking urge and behavior', a: 'EI Brett, K Miloslavich, A Vena, N Didier, AC King', v: 'Tobacco Regulatory Science 7(1), 31', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8318301/' }
-];
-
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-document.getElementById('tl').innerHTML = timeline.map(([yr, h, role, note]) =>
-  `<li><p class="yr">${esc(yr)}</p><h3>${esc(h)}</h3><p class="role">${esc(role)}</p><p class="note">${esc(note)}</p></li>`).join('');
-
-const me = a => esc(a).replace(/\b((?:NA?|Nathan(?: A\.)?) Didier)\b/, '<b>$1</b>');
-function renderPubs(list) {
+const S = window.SITE, esc = S.esc;
+document.getElementById('tl').innerHTML = S.timeline.map(([yr, h, r, n]) =>
+  `<li><span class="mono">${esc(yr)}</span><div><h3>${esc(h)}</h3><p class="r">${esc(r)}</p><p class="n">${esc(n)}</p></div></li>`).join('');
+document.getElementById('links').innerHTML = S.links.map(([t, u]) => `<li><a href="${esc(u)}">${esc(t)}</a></li>`).join('');
+// Publications list: opens short, and the button shows every entry with authors
+const all = document.getElementById('all'), more = document.getElementById('more');
+function label() {
+  const short = all.classList.contains('short');
+  more.textContent = short ? `Show all ${all.children.length} with authors` : 'Show fewer';
+  more.setAttribute('aria-expanded', !short);
+}
+more.addEventListener('click', () => {
+  all.classList.toggle('short'); label();
+  if (all.classList.contains('short')) more.scrollIntoView({ block: 'center' });
+});
+S.loadPubs(list => {
   document.getElementById('feat').innerHTML = list.filter(p => p.note).sort((a, b) => b.y - a.y).map(p =>
-    `<article><p class="yr">${esc(p.y)} · ${esc(p.tag)}</p><h3>${esc(p.s || p.t.split(':')[0])}</h3><p><i>${esc(p.v.replace(/ [0-9].*$/, ""))}</i>. ${esc(p.note)}</p><a href="${esc(p.u)}">Read the paper</a></article>`).join('');
+    `<article><span class="mono"><b>${esc(p.y)}</b> · ${esc(p.tag)}</span><h3>${esc(S.short(p))}</h3><p><i>${esc(S.journal(p))}</i>. ${esc(p.note)}</p><a href="${esc(p.u)}">Read the paper ↗</a></article>`).join('');
   document.getElementById('all').innerHTML = list.map(p =>
-    `<li><span>${esc(p.y)}</span><div>${p.u ? `<a href="${esc(p.u)}">${esc(p.t)}</a>` : `<p class="t">${esc(p.t)}</p>`}${p.a ? `<p>${me(p.a)}</p>` : ''}<p><i>${esc(p.v || '')}</i>${p.abs ? ' · Conference abstract' : ''}</p></div></li>`).join('');
+    `<li><span class="mono">${esc(p.y)}</span><div><p class="ti">${p.u ? `<a href="${esc(p.u)}">${esc(p.t)}</a>` : esc(p.t)}</p>${p.a ? `<p class="au">${S.me(p.a)}</p>` : ''}<p><i>${esc(p.v)}</i></p></div><span class="mono k${p.abs ? ' abs' : ''}">${p.abs ? 'Abstract' : 'Article'}</span></li>`).join('');
   const arts = list.filter(p => !p.abs).length;
-  document.getElementById('count').textContent = `${list.length} items · ${arts} articles, ${list.length - arts} abstracts`;
-}
-// The list below is a fallback; data/publications.json is updated weekly from ORCID and OpenAlex.
-renderPubs(pubs);
-fetch('data/publications.json', { cache: 'no-cache' })
-  .then(r => r.ok ? r.json() : Promise.reject())
-  .then(list => { if (Array.isArray(list) && list.length) renderPubs(list); })
-  .catch(() => {});
-
-// Tabs, routed on the hash so each section can be linked
-const views = ['about', 'publications', 'projects'];
-const tabs = [...document.querySelectorAll('.tabs a')];
-function route() {
-  const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'about';
-  views.forEach(id => document.getElementById('v-' + id).hidden = id !== v);
-  tabs.forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-}
-tabs.forEach(a => a.addEventListener('click', e => {
-  e.preventDefault();
-  const h = a.getAttribute('href');
-  if (location.hash !== h) history.replaceState(null, '', h);
-  route();
-  const nav = document.querySelector('nav.tabs');
-  if (nav.getBoundingClientRect().top <= 0) window.scrollTo({ top: nav.offsetTop, behavior: 'smooth' });
-}));
-addEventListener('hashchange', route);
-route();
-
-// Easter egg: the period in "Nathan A." opens Bear Down Run
-const game = document.getElementById('game');
-const frame = document.getElementById('frame');
-const dot = document.getElementById('dot');
-function openGame() {
-  if (!frame.src) frame.src = 'bear-down/index.html';
-  game.hidden = false;
-  document.body.style.overflow = 'hidden';
-  frame.addEventListener('load', () => frame.focus(), { once: true });
-  frame.focus();
-}
-function closeGame() {
-  game.hidden = true;
-  document.body.style.overflow = '';
-  dot.focus();
-}
-dot.addEventListener('click', openGame);
-document.getElementById('close').addEventListener('click', closeGame);
-addEventListener('keydown', e => { if (e.key === 'Escape' && !game.hidden) closeGame(); });
-game.addEventListener('click', e => { if (e.target === game) closeGame(); });
+  document.getElementById('count').textContent = `${list.length} items: ${arts} articles and ${list.length - arts} conference abstracts.`;
+  label();
+});
+S.router(() => { const n = document.querySelector('nav.seg'); if (n.getBoundingClientRect().top <= 0) scrollTo({ top: n.offsetTop }); });
+S.egg(document.getElementById('dot'), '#E4572E');
 }
 </script>
 </body>
