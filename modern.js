@@ -49,7 +49,7 @@ function router(onChange) {
 }
 
 // Easter egg: the period in "Nathan A." opens Bear Down Run
-function egg(dot, accent = '#111') {
+function egg(dots, accent = '#111') {
   const wrap = document.createElement('div');
   wrap.hidden = true;
   wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', 'Bear Down Run');
@@ -59,8 +59,9 @@ function egg(dot, accent = '#111') {
   const frame = wrap.querySelector('iframe'), close = wrap.querySelector('button');
   const show = on => { wrap.hidden = !on; wrap.style.display = on ? 'flex' : 'none'; document.body.style.overflow = on ? 'hidden' : ''; };
   show(false);
-  dot.addEventListener('click', () => { if (!frame.src) frame.src = 'bear-down/index.html'; show(true); frame.focus(); });
-  const shut = () => { show(false); dot.focus(); };
+  let opener = dots[0];
+  dots.forEach(dot => dot.addEventListener('click', () => { opener = dot; if (!frame.src) frame.src = 'bear-down/index.html'; show(true); frame.focus(); }));
+  const shut = () => { show(false); opener.focus(); };
   close.addEventListener('click', shut);
   addEventListener('keydown', e => { if (e.key === 'Escape' && !wrap.hidden) shut(); });
   wrap.addEventListener('click', e => { if (e.target === wrap) shut(); });

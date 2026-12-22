@@ -18,7 +18,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 h1,h2,h3,p,ol,ul,figure{margin:0}
 ol,ul{padding:0;list-style:none}
 [hidden]{display:none!important}
-.dot{background:none;border:0;padding:0 .02em;margin:0;font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;transition:color .2s}
+.dot{background:none;border:0;padding:0 .02em;margin:0;font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;position:relative;transition:color .2s}
+.dot::after{content:"";position:absolute;left:50%;top:72%;width:max(44px,100%);height:44px;transform:translate(-50%,-50%)} /* finger-sized click area */
 .dot:hover,.dot:focus-visible{color:var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .portrait{position:relative;overflow:hidden;background:var(--ph,#26272b)}
