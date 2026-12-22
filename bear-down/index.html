@@ -180,6 +180,20 @@ function saveProg() {
   PROG.season = DATA.season;
   try { localStorage.setItem(KEY(), JSON.stringify(PROG)); } catch {}
 }
+// All three site designs open this one page, so they share the saved progress. A copy left open
+// elsewhere (another tab, or a page restored by the Back button) catches up here before it can
+// save old progress over new.
+function syncProg() {
+  if (!DATA || !PROG) return;
+  const was = JSON.stringify(PROG), saved = loadProg({ prog: PROG });
+  PROG = { ...saved, beaten: [...new Set([...saved.beaten, ...PROG.beaten])], sbWon: saved.sbWon || PROG.sbWon };
+  if (JSON.stringify(PROG) === was || G.state !== 'menu') return;
+  if (ui.querySelector('[data-a="pick"]')) title();
+  else if (ui.querySelector('[data-a="game"]')) gameList();
+}
+addEventListener('storage', syncProg);
+addEventListener('pageshow', syncProg);
+addEventListener('focus', syncProg);
 const beaten = g => PROG.beaten.includes(g.week);
 const unbeatenCount = () => DATA.games.filter(g => !beaten(g)).length;
 const sbUnlocked = () => unbeatenCount() <= T.allowedUnbeaten;

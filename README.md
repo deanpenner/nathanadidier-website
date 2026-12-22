@@ -2,8 +2,15 @@
 
 Personal academic website for Nathan A. Didier, served with GitHub Pages.
 
-- `index.html`: the site
+- `index.html`: the Modern design, which visitors see first
+- `bold.html`: the Bold design, with Nathan's headshot (`portrait.jpg`)
+- `classic.html`: the Classic brown header design
+- `designs.js`: the footer switcher that flips between the three
+- `content.js`: his background and publications, shared by all three
+- `modern.js`, `bold.js`: behaviour for those two designs
 - `bear-down/`: a hidden football mini-game (click the period in "Nathan A.")
+
+The About and Projects text is written into each of the three HTML files, so change it in all three.
 
 ## Publications
 
