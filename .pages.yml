@@ -1,0 +1,144 @@
+# What Pages CMS (app.pagescms.org) can edit on this site.
+# Saving there commits to the repository, and the site updates a minute or two later.
+media:
+  input: images
+  output: images
+  categories: [image]
+
+settings:
+  content:
+    merge: true # keep any value in site.json that has no field below
+
+content:
+  - name: site
+    label: Site text
+    icon: File01
+    type: file
+    path: data/site.json
+    operations: false
+    fields:
+      - name: tagline
+        label: Tagline
+        type: text
+        required: true
+        description: The sentence under Nathan's name.
+      - name: portrait
+        label: Photo
+        type: image
+        description: Shown on the Bold design. A vertical photo works best.
+      - name: about
+        label: About
+        type: object
+        fields:
+          - { name: lead, label: Opening line, type: string, required: true }
+          - name: text
+            label: Bio
+            type: text
+            required: true
+            description: Leave a blank line between paragraphs.
+      - name: background
+        label: Background
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{fields.years}: {fields.place}" }
+        fields:
+          - { name: years, label: Years, type: string, required: true }
+          - { name: place, label: Place, type: string, required: true }
+          - { name: role, label: Degree or role, type: string }
+          - { name: note, label: Description, type: text }
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - { name: email, label: Email, type: string, required: true }
+          - { name: center, label: Center, type: string }
+          - { name: place, label: University and city, type: string }
+          - name: links
+            label: Profile links
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{fields.label}" }
+            fields:
+              - { name: label, label: Name, type: string, required: true }
+              - &url
+                name: url
+                label: Web address
+                type: string
+                required: true
+                pattern: { regex: "^https?://\\S+$", message: "Start with https://" }
+              - { name: short, label: Shorter name for the Bold design (optional), type: string }
+      - name: project
+        label: Project (MAPTAC)
+        type: object
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: full_name, label: Full name, type: string }
+          - { name: summary, label: Summary, type: text, required: true }
+          - { name: details, label: More detail, type: text }
+          - { name: stat, label: Big number, type: string }
+          - { name: stat_text, label: What the number means, type: text }
+          - name: steps
+            label: Project timeline
+            type: object
+            description: Put *asterisks* around words to make them italic.
+            list:
+              collapsible: { collapsed: true, summary: "{fields.when}: {fields.what}" }
+            fields:
+              - { name: when, label: When, type: string, required: true }
+              - { name: what, label: What, type: string, required: true }
+              - { name: next, label: Still to come (highlighted), type: boolean }
+      - name: code
+        label: Open code
+        type: object
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: details, label: "Language, license, source", type: string }
+          - name: text
+            label: Description
+            type: text
+            description: Put *asterisks* around words to make them italic.
+          - { name: link_text, label: Link text, type: string }
+          - *url
+          - name: facts
+            label: Numbers
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{fields.number} {fields.text}" }
+            fields:
+              - { name: number, label: Number, type: string, required: true }
+              - { name: text, label: What it means, type: string, required: true }
+
+  - name: publications
+    label: Publications
+    icon: Book02
+    type: file
+    path: data/publications.json
+    operations: false
+    list:
+      collapsible: { collapsed: true, summary: "{fields.y}: {fields.t}" }
+    fields:
+      - { name: t, label: Title, type: text, required: true }
+      - name: y
+        label: Year
+        type: string
+        required: true
+        pattern: { regex: "^\\d{4}$", message: "Use a four-digit year" }
+        description: The site puts the newest year first.
+      - { name: a, label: Authors, type: text }
+      - { name: v, label: "Journal, volume and pages", type: string }
+      - name: u
+        label: Link to the paper
+        type: string
+        pattern: { regex: "^https?://\\S+$", message: "Start with https://" }
+      - { name: abs, label: Conference abstract, type: boolean }
+      - name: note
+        label: Selected work description
+        type: text
+        description: Papers with a description here also appear under Selected work.
+      - { name: tag, label: "Selected work label, such as First author", type: string }
+      - { name: s, label: Shorter title for Selected work, type: string }
+      - name: doi
+        label: DOI
+        type: string
+        description: Helps the weekly update avoid adding the same paper twice.
+      - { name: auto, label: Added by the weekly update, type: boolean, readonly: true }

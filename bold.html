@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="content.js"></script>
 <title>Nathan A. Didier</title>
 <meta name="description" content="Nathan A. Didier is a PhD student in Behavioral and Social Health Sciences at Brown University who turns wearable alcohol biosensor data into information researchers and clinicians can act on.">
 <link rel="canonical" href="https://nathanadidier.com/">
@@ -63,7 +64,7 @@ h1 span{display:block}
 .blk:first-child{border-top:0;padding-top:0}
 .h{font:700 12px/1.4 var(--disp);letter-spacing:.24em;text-transform:uppercase;color:var(--acc);padding-top:10px}
 .body{max-width:860px}
-.body>p{margin-bottom:18px;color:var(--soft)}
+.body>p,.body>[data-paras]>p{margin-bottom:18px;color:var(--soft)}
 .lead{font:700 clamp(30px,3.6vw,46px)/1.12 var(--disp);letter-spacing:-.015em;color:var(--ink)!important;margin-bottom:28px!important}
 
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
@@ -155,9 +156,9 @@ footer{border-top:1px solid var(--line);padding-block:20px;flex-wrap:wrap;align-
     <p class="name">Nathan A<button class="dot" type="button" aria-label="Play a hidden game">.</button> Didier</p>
     <div class="rule"></div>
     <h1><span>Signal</span><span>from</span><span>noise.</span></h1>
-    <p class="kick"><b>PhD student, Behavioral and Social Health Sciences, Brown University.</b> Turning wearable alcohol biosensor data into information researchers and clinicians can act on.</p>
+    <p class="kick"><b>PhD student, Behavioral and Social Health Sciences, Brown University.</b> <span data-t="tagline">Turning wearable alcohol biosensor data into information researchers and clinicians can act on.</span></p>
   </div>
-  <figure class="portrait"><svg class="sil" viewBox="0 0 200 250" aria-hidden="true"><circle cx="100" cy="92" r="44"/><path d="M18 250c4-58 40-92 82-92s78 34 82 92z"/></svg><img src="portrait.jpg" alt="Nathan Didier"></figure>
+  <figure class="portrait"><svg class="sil" viewBox="0 0 200 250" aria-hidden="true"><circle cx="100" cy="92" r="44"/><path d="M18 250c4-58 40-92 82-92s78 34 82 92z"/></svg><img data-src="portrait" src="images/portrait.jpg" alt="Nathan Didier"></figure>
 </section>
 <div class="navbar px"><nav class="nav" aria-label="Sections"><a href="#about" data-view="about">About</a><a href="#publications" data-view="publications">Publications</a><a href="#projects" data-view="projects">Projects</a></nav></div>
 <main id="views" class="views px">
@@ -166,13 +167,15 @@ footer{border-top:1px solid var(--line);padding-block:20px;flex-wrap:wrap;align-
   <div class="blk">
     <h2 class="h">About</h2>
     <div class="body">
-      <p class="lead">Passionate about addiction medicine and data science.</p>
-      <p>I got my MS in Biomedical Informatics at the University of Chicago, where I worked in Andrea King’s Clinical Addictions Research Laboratory on alcohol and smoking addiction research. After graduating I stayed on as the lab’s data scientist. There I wrote the Skyn Data Manager, which corrects TAC artifacts and uses machine learning to detect drinking.</p>
+      <p class="lead" data-t="about.lead">Passionate about addiction medicine and data science.</p>
+      <div data-paras="about.text">
+<p>I got my MS in Biomedical Informatics at the University of Chicago, where I worked in Andrea King’s Clinical Addictions Research Laboratory on alcohol and smoking addiction research. After graduating I stayed on as the lab’s data scientist. There I wrote the Skyn Data Manager, which corrects TAC artifacts and uses machine learning to detect drinking.</p>
       <p>I am getting my PhD in Behavioral and Social Health Sciences at Brown University, focused on addiction prevention and treatment, advised by Rachel Gunn and Jennifer Merrill. I am developing the machine learning pipeline into MAPTAC for outpatient care.</p>
+</div>
       <ul class="nums">
         <li><strong>5</strong>years in a clinical addictions lab at UChicago</li>
         <li><strong id="npubs">16</strong>publications and conference abstracts</li>
-        <li><strong>94%</strong>of drinking days detected by MAPTAC</li>
+        <li><strong data-t="project.stat">94%</strong>of drinking days detected by <span data-t="project.name">MAPTAC</span></li>
       </ul>
     </div>
   </div>
@@ -183,8 +186,8 @@ footer{border-top:1px solid var(--line);padding-block:20px;flex-wrap:wrap;align-
   <div class="blk">
     <h2 class="h">Contact</h2>
     <div class="body contact">
-      <a class="mail" href="mailto:nathan_didier@brown.edu">nathan_didier@brown.edu</a>
-      <p class="addr">Center for Alcohol and Addiction Studies · Brown University · Providence, Rhode Island</p>
+      <a class="mail" data-mail="contact.email" href="mailto:nathan_didier@brown.edu">nathan_didier@brown.edu</a>
+      <p class="addr"><span data-t="contact.center">Center for Alcohol and Addiction Studies</span> · <span data-t="contact.place">Brown University · Providence, Rhode Island</span></p>
       <nav class="links" id="links" aria-label="Profiles"></nav>
     </div>
   </div>
@@ -209,13 +212,13 @@ footer{border-top:1px solid var(--line);padding-block:20px;flex-wrap:wrap;align-
   <div class="blk">
     <h2 class="h">Signature project</h2>
     <div class="body">
-      <h3 class="ph">MAPTAC</h3>
-      <p class="sub">Monitoring and Processing Tool for Alcohol Concentration</p>
+      <h3 class="ph" data-t="project.name">MAPTAC</h3>
+      <p class="sub" data-t="project.full_name">Monitoring and Processing Tool for Alcohol Concentration</p>
       <div class="pgrid">
-        <p class="lede">A web-based tool that reads wrist-worn biosensor data and flags likely drinking days, accounting for device non-wear and false-positive signals. The goal is to help providers spot lapses sooner and rely less on self-report. Built with fellow Brown PhD student Michael Onu in the 2026 Innovations for Substance Use Disorders (I4SUD) cohort.</p>
-        <div class="stat"><strong>94%</strong><p>of drinking days detected in an outpatient alcohol use disorder sample</p></div>
+        <p class="lede"><span data-t="project.summary">A web-based tool that reads wrist-worn biosensor data and flags likely drinking days, accounting for device non-wear and false-positive signals.</span> <span data-t="project.details">The goal is to help providers spot lapses sooner and rely less on self-report. Built with fellow Brown PhD student Michael Onu in the 2026 Innovations for Substance Use Disorders (I4SUD) cohort.</span></p>
+        <div class="stat"><strong data-t="project.stat">94%</strong><p data-t="project.stat_text">of drinking days detected in an outpatient alcohol use disorder sample</p></div>
       </div>
-      <ol class="steps">
+      <ol class="steps" data-steps="project.steps">
         <li><b>2021–24</b>Skyn Data Manager at Chicago</li>
         <li><b>2023</b>TAC machine learning paper</li>
         <li><b>2025</b>Non-wear algorithm, <i>Sci. Reports</i></li>
@@ -229,12 +232,12 @@ footer{border-top:1px solid var(--line);padding-block:20px;flex-wrap:wrap;align-
     <div class="body">
       <article class="pcard">
         <div>
-          <h3>Non-wear algorithm for the BACtrack Skyn</h3>
-          <p class="sub">Python · CC BY-NC 4.0 · Zenodo, 2025</p>
-          <p>Training code for the random forest model that tells when a Skyn biosensor is off the wrist. In testing it beat every fixed temperature cutoff from 25 to 30 °C, the usual way labs flag non-wear. Released with the <i>Scientific Reports</i> paper.</p>
-          <a href="https://zenodo.org/records/16914785">View the code on Zenodo</a>
+          <h3 data-t="code.title">Non-wear algorithm for the BACtrack Skyn</h3>
+          <p class="sub" data-t="code.details">Python · CC BY-NC 4.0 · Zenodo, 2025</p>
+          <div data-paras="code.text"><p>Training code for the random forest model that tells when a Skyn biosensor is off the wrist. In testing it beat every fixed temperature cutoff from 25 to 30 °C, the usual way labs flag non-wear. Released with the <i>Scientific Reports</i> paper.</p></div>
+          <a data-link="code.url" data-t="code.link_text" href="https://zenodo.org/records/16914785">View the code on Zenodo</a>
         </div>
-        <ul class="facts">
+        <ul class="facts" data-facts="code.facts">
           <li><strong>0.96</strong>sensitivity for non-wear</li>
           <li><strong>0.99</strong>specificity for wear</li>
           <li><strong>1.6 h</strong>daily non-wear found in the field</li>
@@ -247,7 +250,6 @@ footer{border-top:1px solid var(--line);padding-block:20px;flex-wrap:wrap;align-
 </main>
 <footer class="px"><span>© 2026 Nathan A. Didier</span><nav id="designs" aria-label="Site design"></nav></footer>
 
-<script src="content.js"></script>
 <script src="designs.js"></script>
 <script src="bold.js"></script>
 </body>

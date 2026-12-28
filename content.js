@@ -1,32 +1,53 @@
-/* Nathan's background and publications, shared by all three designs.
-   Publications here are a fallback: data/publications.json is loaded over them and updated weekly. */
+/* Loads the site's words from data/site.json and its papers from data/publications.json,
+   for all three designs. Both files are edited in Pages CMS (see .pages.yml).
+
+   In the HTML, data-t="about.lead" fills an element with that value from site.json, and
+   data-paras, data-steps, data-facts, data-mail and data-link do the same for the other shapes.
+   The words already in the HTML only show if site.json can't be loaded.
+   This script runs in the <head> so loading starts early. The page stays hidden until the
+   files arrive (1.5 seconds at most), so visitors don't see old words change to new ones. */
 window.CONTENT = (() => {
-const timeline = [
-  ['2026', 'I4SUD cohort', 'Innovations for Substance Use Disorders', 'Developing MAPTAC with fellow Brown PhD student Michael Onu.'],
-  ['2024 – present', 'Brown University', 'PhD, Behavioral and Social Health Sciences', 'Advised by Rachel Gunn and Jennifer Merrill; member of the PACE Lab, Center for Alcohol and Addiction Studies.'],
-  ['2019 – 2024', 'University of Chicago', 'Data Scientist (2021–24) · Research Technician (2019–21), Clinical Addictions Research Laboratory', 'Five years in Andrea King’s lab studying alcohol and nicotine use. Started by running alcohol challenge sessions, then built the lab’s tools for data management, visualization and analysis, including the Skyn Data Manager.'],
-  ['2020 – 2021', 'University of Chicago', 'MS, Biomedical Informatics', 'Completed through the Graham School while working in the lab. Returned as a part-time graduate teaching assistant, 2022–24.'],
-  ['2015 – 2019', 'Wheaton College', 'BA, Chemistry', 'Research assistant in psychophysics and neuroscience labs, and a teaching assistant, 2018–19.']
-];
+const root = document.documentElement;
+const get = file => fetch(file, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error(file + ': ' + r.status)));
+const parsed = new Promise(done => document.addEventListener('DOMContentLoaded', done));
+const siteFile = get('data/site.json'), pubsFile = get('data/publications.json');
 
-const pubs = [
-  { y: '2026', t: 'Day-level negative outcomes of failed control over drinking', a: 'JE Merrill, BL Berey, ER Aston, HK Boyle, OA Belitsos, N Didier', v: 'Journal of Psychopathology and Clinical Science 135(6), 832', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12700347/' },
-  { y: '2026', t: 'Detecting alcohol sensor non-wear from laboratory to field: lab-based machine learning and field-based adherence in non-treatment and treatment samples', a: 'N Didier, D Fridberg, J Merrill, A King, N Barnett, E Polley, R Gunn', v: 'Alcohol: Clinical & Experimental Research 50, 81', abs: 1 },
-  { y: '2026', t: 'Comprehensive examination of the impact of simultaneous alcohol and cannabis use on transdermal alcohol concentration and alcohol consequences: results from the field', a: 'R Gunn, A Sokolovsky, N Didier, L Howe, J Metrik', v: 'Alcohol: Clinical & Experimental Research 50, 55', abs: 1 },
-  { y: '2025', t: 'Development of an alcohol biosensor non-wear algorithm: laboratory-based machine learning and field-based deployment', a: 'NA Didier, RL Gunn, AC King, EC Polley, JE Merrill, NP Barnett, DJ Fridberg', v: 'Scientific Reports 15, 31154', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12375727/', tag: 'First author', note: 'A random forest model detects non-wear with 0.96 sensitivity and 0.99 specificity, then holds up in a four-week field study.' },
-  { y: '2025', t: 'Quality control and feature assessment of real-world transdermal alcohol concentration curves', a: 'N Didier, R Gunn, B Berey, T Souza, N Barnett, J Merrill', v: 'Alcohol: Clinical & Experimental Research 49', abs: 1 },
-  { y: '2025', t: 'Across the spectrum: acute alcohol responses in young adults with mild, moderate, and severe alcohol use disorder', a: 'R Thomas, NA Didier, RK Nordgren, LE Robinson, A Vena, AC King', v: 'Drug and Alcohol Dependence 271, 112629', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12050200/' },
-  { y: '2025', t: 'Real-time assessment of alcohol reward, stimulation, and negative affect in individuals with and without alcohol use disorder and depressive disorders', a: 'AC King, AM Fischer, JF Cursio, NA Didier, Z Lee, DJ Fridberg', v: 'American Journal of Psychiatry 182(2), 187–197', u: 'https://psychiatryonline.org/doi/10.1176/appi.ajp.20240069' },
-  { y: '2025', t: 'The eyes have it: alcohol-induced eye movement impairment and perceived impairment in older adults with and without alcohol use disorder', a: 'N Didier, D Cao, AC King', v: 'Alcohol: Clinical & Experimental Research 49(2), 437–447', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11828972/' },
-  { y: '2024', t: 'Combination treatment with varenicline and nicotine patch on smoking cessation outcomes in heavy drinkers at 26-week follow-up', a: 'LE Robinson, N Didier, R Thomas, A Vena, A King', v: 'Journal of Clinical Psychopharmacology 44(4), 362', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11211054/' },
-  { y: '2024', t: 'Signal processing and machine learning with transdermal alcohol concentration to predict natural environment alcohol consumption', s: 'Signal processing and machine learning with transdermal alcohol concentration', a: 'NA Didier, AC King, EC Polley, DJ Fridberg', v: 'Experimental & Clinical Psychopharmacology 32(2), 245', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10984798', tag: 'First author', note: 'Artifact correction lifts accuracy by about 10%, and models classify 97% of real-world drinking episodes. The groundwork for MAPTAC.' },
-  { y: '2023', t: 'The eyes have it: alcohol-induced impairment in saccadic and smooth pursuit eye movements and perception of impairment in older adults with and without alcohol use disorder', a: 'A King, N Didier, D Cao', v: 'Neuropsychopharmacology 48, 453–454', abs: 1 },
-  { y: '2023', t: 'Tolerance to the psychomotor effects of alcohol varies with age and drinking phenotype', a: 'LE Robinson, N Didier, R Thomas, AC King', v: 'Alcoholism: Clinical & Experimental Research 47, 541', abs: 1 },
-  { y: '2023', t: 'The pressure is on: cardiovascular responses to alcohol across drinking phenotypes and age groups', a: 'R Thomas, N Didier, LE Robinson, AC King', v: 'Alcoholism: Clinical & Experimental Research 47, 219', abs: 1 },
-  { y: '2023', t: 'Holding your liquor: comparison of alcohol-induced psychomotor impairment in drinkers with and without alcohol use disorder', a: 'N Didier, A Vena, AR Feather, JE Grant, AC King', v: 'Alcohol: Clinical & Experimental Research 47(6), 1156–1166', u: 'https://onlinelibrary.wiley.com/doi/10.1111/acer.15080', tag: 'First author · Covered by CNN', note: 'At the doses they usually drink, people with AUD are clearly impaired, despite claims of high tolerance.' },
-  { y: '2022', t: 'Subjective alcohol responses in drinkers with depressive affective disorder using high-resolution ecological momentary assessment', a: 'AC King, A Vena, Z Lee, A Fischer, N Didier, D Cao, D Fridberg', v: 'Alcoholism: Clinical & Experimental Research 46, 57A', abs: 1 },
-  { y: '2021', t: 'Effects of visual exposure to IQOS use on smoking urge and behavior', a: 'EI Brett, K Miloslavich, A Vena, N Didier, AC King', v: 'Tobacco Regulatory Science 7(1), 31', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8318301/' }
-];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// *word* in the text shows as italic
+const rich = s => esc(s).replace(/\*([^*\n]+)\*/g, '<i>$1</i>');
 
-return { timeline, pubs };
+function fill(site) {
+  const at = path => path.split('.').reduce((o, k) => o?.[k], site);
+  const each = (name, fn) => document.querySelectorAll('[data-' + name + ']').forEach(el => fn(el, at(el.dataset[name])));
+  each('t', (el, v) => { el.innerHTML = rich(v); });
+  // A blank line in the text starts a new paragraph, copying the first paragraph's style
+  each('paras', (el, v) => {
+    el.replaceChildren(...String(v ?? '').split(/\n\s*\n/).filter(s => s.trim()).map(s => {
+      const p = document.createElement('p');
+      p.className = el.dataset.class || '';
+      p.innerHTML = rich(s.trim());
+      return p;
+    }));
+  });
+  each('steps', (el, v) => { el.innerHTML = (v || []).map(s => `<li${s.next ? ' class="next"' : ''}><b>${esc(s.when)}</b>${rich(s.what)}</li>`).join(''); });
+  each('facts', (el, v) => { el.innerHTML = (v || []).map(f => `<li><strong>${esc(f.number)}</strong>${rich(f.text)}</li>`).join(''); });
+  each('mail', (el, v) => { el.textContent = v; el.href = 'mailto:' + v; });
+  each('link', (el, v) => { el.href = v; });
+  each('src', (el, v) => { if (v && el.getAttribute('src') !== v) el.src = v; });
+}
+
+const filled = Promise.all([siteFile, parsed]).then(([site]) => { fill(site); return site; });
+// Newest first, so a paper added anywhere in the list lands under its year
+const sorted = Promise.all([pubsFile, parsed]).then(([list]) => [...list].sort((a, b) => b.y - a.y));
+
+root.style.visibility = 'hidden';
+const show = () => { root.style.visibility = ''; };
+Promise.allSettled([filled, sorted]).then(() => setTimeout(show));
+setTimeout(show, 1500);
+
+return {
+  esc,
+  onSite: fn => filled.then(fn).catch(console.error),
+  onPubs: fn => sorted.then(fn).catch(console.error)
+};
 })();

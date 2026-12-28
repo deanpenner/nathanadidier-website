@@ -1,26 +1,15 @@
 /* Behaviour for the Bold design (bold.html). */
 (() => {
-const { timeline, pubs } = window.CONTENT;
-
-
-const links = [
-  ['Google Scholar', 'https://scholar.google.com/citations?user=Z4-xF9QAAAAJ'],
-  ['LinkedIn', 'https://www.linkedin.com/in/nathan-didier-383498112/'],
-  ['GitHub', 'https://github.com/ndidier3/'],
-  ['ORCID', 'https://orcid.org/0009-0002-0279-9314'],
-  ['ResearchGate', 'https://www.researchgate.net/scientific-contributions/Nathan-Didier-2188655918'],
-  ['I4SUD', 'https://i4sud.com/people/nathan-didier/'],
-  ['Brown BSHS', 'https://bss.sph.brown.edu/people/current-doctoral-students'],
-  ['PACE Lab', 'https://sites.brown.edu/pacelab/']
-];
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const { esc } = window.CONTENT;
 const me = a => esc(a).replace(/\b((?:NA?|Nathan(?: A\.)?) Didier)\b/, '<b>$1</b>');
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');
 
-if ($('tl')) $('tl').innerHTML = timeline.map(([yr, h, role, note]) =>
-  `<li><span class="yr">${esc(yr)}</span><div><h3>${esc(h)}</h3><p class="role">${esc(role)}</p><p class="note">${esc(note)}</p></div></li>`).join('');
-if ($('links')) $('links').innerHTML = links.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join('');
+window.CONTENT.onSite(site => {
+  $('tl').innerHTML = site.background.map(b =>
+    `<li><span class="yr">${esc(b.years)}</span><div><h3>${esc(b.place)}</h3><p class="role">${esc(b.role)}</p><p class="note">${esc(b.note)}</p></div></li>`).join('');
+  $('links').innerHTML = site.contact.links.map(l => `<a href="${esc(l.url)}">${esc(l.short || l.label)}</a>`).join('');
+});
 
 // Publications list: opens short, and the button shows every entry with authors
 const all = $('all'), more = $('more');
@@ -35,9 +24,9 @@ if (more) more.addEventListener('click', () => {
   if (all.classList.contains('short')) more.scrollIntoView({ block: 'center' });
 });
 function renderPubs(list) {
-  const feat = list.filter(p => p.note).sort((a, b) => b.y - a.y);
+  const feat = list.filter(p => p.note);
   if ($('feat')) $('feat').innerHTML = feat.map((p, i) =>
-    `<article><span class="n">${pad(i + 1)}</span><p class="meta">${esc(p.y)} · ${esc(p.tag)}</p><h3>${esc(p.s || p.t.split(':')[0])}</h3><p class="j">${esc((p.v || '').replace(/ [0-9].*$/, ''))}</p><p class="note">${esc(p.note)}</p><a href="${esc(p.u)}">Read the paper</a></article>`).join('');
+    `<article><span class="n">${pad(i + 1)}</span><p class="meta">${esc(p.y)}${p.tag ? ' · ' + esc(p.tag) : ''}</p><h3>${esc(p.s || p.t.split(':')[0])}</h3><p class="j">${esc((p.v || '').replace(/ [0-9].*$/, ''))}</p><p class="note">${esc(p.note)}</p>${p.u ? `<a href="${esc(p.u)}">Read the paper</a>` : ''}</article>`).join('');
   if ($('all')) $('all').innerHTML = list.map(p =>
     `<li><span class="yr">${esc(p.y)}</span><div>${p.u ? `<a class="t" href="${esc(p.u)}">${esc(p.t)}</a>` : `<p class="t">${esc(p.t)}</p>`}<p class="au">${me(p.a)}</p><p class="v"><i>${esc(p.v)}</i>${p.abs ? ' <span class="abs">Abstract</span>' : ''}</p></div></li>`).join('');
   const arts = list.filter(p => !p.abs).length;
@@ -45,14 +34,9 @@ function renderPubs(list) {
   if ($('count')) $('count').textContent = `${list.length} items · ${arts} articles · ${list.length - arts} abstracts`;
   label();
 }
-// Fallback list first; data/publications.json is updated weekly from ORCID and OpenAlex.
-renderPubs(pubs);
-fetch('data/publications.json', { cache: 'no-cache' })
-  .then(r => r.ok ? r.json() : Promise.reject())
-  .then(list => { if (Array.isArray(list) && list.length) renderPubs(list); })
-  .catch(() => {});
+window.CONTENT.onPubs(renderPubs);
 
-// Portrait: shows portrait.jpg when it exists, otherwise the flat placeholder stays.
+// Portrait: shows the photo when it loads, otherwise the flat placeholder stays.
 document.querySelectorAll('.portrait img').forEach(img => {
   const ok = () => img.closest('.portrait').classList.add('has-photo');
   img.addEventListener('load', ok); img.addEventListener('error', () => img.remove());
