@@ -1,0 +1,137 @@
+{
+  "tagline": "Turning wearable alcohol biosensor data into information researchers and clinicians can act on.",
+  "about": {
+    "lead": "Passionate about addiction medicine and data science.",
+    "text": "I got my MS in Biomedical Informatics at the University of Chicago, where I worked in Andrea King’s Clinical Addictions Research Laboratory on alcohol and smoking addiction research. After graduating I stayed on as the lab’s data scientist. There I wrote the Skyn Data Manager, which corrects TAC artifacts and uses machine learning to detect drinking.\n\nI am getting my PhD in Behavioral and Social Health Sciences at Brown University, focused on addiction prevention and treatment, advised by Rachel Gunn and Jennifer Merrill. I am developing the machine learning pipeline into MAPTAC for outpatient care."
+  },
+  "background": [
+    {
+      "years": "2026",
+      "place": "I4SUD cohort",
+      "role": "Innovations for Substance Use Disorders",
+      "note": "Developing MAPTAC with fellow Brown PhD student Michael Onu."
+    },
+    {
+      "years": "2024 – present",
+      "place": "Brown University",
+      "role": "PhD, Behavioral and Social Health Sciences",
+      "note": "Advised by Rachel Gunn and Jennifer Merrill; member of the PACE Lab, Center for Alcohol and Addiction Studies."
+    },
+    {
+      "years": "2019 – 2024",
+      "place": "University of Chicago",
+      "role": "Data Scientist (2021–24) · Research Technician (2019–21), Clinical Addictions Research Laboratory",
+      "note": "Five years in Andrea King’s lab studying alcohol and nicotine use. Started by running alcohol challenge sessions, then built the lab’s tools for data management, visualization and analysis, including the Skyn Data Manager."
+    },
+    {
+      "years": "2020 – 2021",
+      "place": "University of Chicago",
+      "role": "MS, Biomedical Informatics",
+      "note": "Completed through the Graham School while working in the lab. Returned as a part-time graduate teaching assistant, 2022–24."
+    },
+    {
+      "years": "2015 – 2019",
+      "place": "Wheaton College",
+      "role": "BA, Chemistry",
+      "note": "Research assistant in psychophysics and neuroscience labs, and a teaching assistant, 2018–19."
+    }
+  ],
+  "contact": {
+    "email": "nathan_didier@brown.edu",
+    "center": "Center for Alcohol and Addiction Studies",
+    "place": "Brown University · Providence, Rhode Island",
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=Z4-xF9QAAAAJ"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/nathan-didier-383498112/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ndidier3/"
+      },
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0009-0002-0279-9314"
+      },
+      {
+        "label": "ResearchGate",
+        "url": "https://www.researchgate.net/scientific-contributions/Nathan-Didier-2188655918"
+      },
+      {
+        "label": "I4SUD profile",
+        "url": "https://i4sud.com/people/nathan-didier/",
+        "short": "I4SUD"
+      },
+      {
+        "label": "Brown department page",
+        "url": "https://bss.sph.brown.edu/people/current-doctoral-students",
+        "short": "Brown BSHS"
+      },
+      {
+        "label": "PACE Lab",
+        "url": "https://sites.brown.edu/pacelab/"
+      }
+    ]
+  },
+  "project": {
+    "name": "MAPTAC",
+    "full_name": "Monitoring and Processing Tool for Alcohol Concentration",
+    "summary": "A web-based tool that reads wrist-worn biosensor data and flags likely drinking days, accounting for device non-wear and false-positive signals.",
+    "details": "The goal is to help providers spot lapses sooner and rely less on self-report. Built with fellow Brown PhD student Michael Onu in the 2026 Innovations for Substance Use Disorders (I4SUD) cohort.",
+    "stat": "94%",
+    "stat_text": "of drinking days detected in an outpatient alcohol use disorder sample",
+    "steps": [
+      {
+        "when": "2021–24",
+        "what": "Skyn Data Manager at Chicago",
+        "next": false
+      },
+      {
+        "when": "2023",
+        "what": "TAC machine learning paper",
+        "next": false
+      },
+      {
+        "when": "2025",
+        "what": "Non-wear algorithm, *Sci. Reports*",
+        "next": false
+      },
+      {
+        "when": "2026",
+        "what": "Renamed MAPTAC; I4SUD",
+        "next": false
+      },
+      {
+        "when": "Next",
+        "what": "Real-time detection in outpatient care",
+        "next": true
+      }
+    ]
+  },
+  "code": {
+    "title": "Non-wear algorithm for the BACtrack Skyn",
+    "details": "Python · CC BY-NC 4.0 · Zenodo, 2025",
+    "text": "Training code for the random forest model that tells when a Skyn biosensor is off the wrist. In testing it beat every fixed temperature cutoff from 25 to 30 °C, the usual way labs flag non-wear. Released with the *Scientific Reports* paper.",
+    "link_text": "View the code on Zenodo",
+    "url": "https://zenodo.org/records/16914785",
+    "facts": [
+      {
+        "number": "0.96",
+        "text": "sensitivity for non-wear"
+      },
+      {
+        "number": "0.99",
+        "text": "specificity for wear"
+      },
+      {
+        "number": "1.6 h",
+        "text": "daily non-wear found in the field"
+      }
+    ]
+  },
+  "portrait": "images/portrait.jpg"
+}

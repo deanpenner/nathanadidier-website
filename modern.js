@@ -1,31 +1,9 @@
 /* Behaviour for the Modern design (index.html). */
 (() => {
-const { timeline, pubs } = window.CONTENT;
-
-
-const links = [
-  ['Google Scholar', 'https://scholar.google.com/citations?user=Z4-xF9QAAAAJ'],
-  ['LinkedIn', 'https://www.linkedin.com/in/nathan-didier-383498112/'],
-  ['GitHub', 'https://github.com/ndidier3/'],
-  ['ORCID', 'https://orcid.org/0009-0002-0279-9314'],
-  ['ResearchGate', 'https://www.researchgate.net/scientific-contributions/Nathan-Didier-2188655918'],
-  ['I4SUD profile', 'https://i4sud.com/people/nathan-didier/'],
-  ['Brown department page', 'https://bss.sph.brown.edu/people/current-doctoral-students'],
-  ['PACE Lab', 'https://sites.brown.edu/pacelab/']
-];
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const { esc } = window.CONTENT;
 const me = a => esc(a).replace(/\b((?:NA?|Nathan(?: A\.)?) Didier)\b/, '<b>$1</b>');
 const short = p => p.s || p.t.split(':')[0];
 const journal = p => (p.v || '').replace(/ [0-9].*$/, '');
-
-// Fallback list first, then the weekly-updated JSON if it loads
-function loadPubs(render) {
-  render(pubs);
-  fetch('data/publications.json', { cache: 'no-cache' })
-    .then(r => r.ok ? r.json() : Promise.reject())
-    .then(list => { if (Array.isArray(list) && list.length) render(list); })
-    .catch(() => {});
-}
 
 // Hash router: shows #v-<view>, marks [data-view] links, sets <html data-view>
 function router(onChange) {
@@ -67,5 +45,5 @@ function egg(dots, accent = '#111') {
   wrap.addEventListener('click', e => { if (e.target === wrap) shut(); });
 }
 
-window.SITE = { timeline, pubs, links, esc, me, short, journal, loadPubs, router, egg };
+window.SITE = { esc, me, short, journal, router, egg };
 })();

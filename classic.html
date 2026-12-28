@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="content.js"></script>
 <title>Nathan A. Didier</title>
 <meta name="description" content="Nathan A. Didier is a PhD student in Behavioral and Social Health Sciences at Brown University who turns wearable alcohol biosensor data into information researchers and clinicians can act on.">
 <link rel="canonical" href="https://nathanadidier.com/">
@@ -157,7 +158,7 @@ footer div{max-width:1200px;margin:0 auto;padding:18px 24px;font-size:16px;displ
     <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
     <h1>Nathan A<button id="dot" type="button" aria-label="Play a hidden game">.</button> Didier</h1>
     <p class="kick">PhD student · Behavioral and Social Health Sciences</p>
-    <p class="tag">Turning wearable alcohol biosensor data into information researchers and clinicians can act on.</p>
+    <p class="tag" data-t="tagline">Turning wearable alcohol biosensor data into information researchers and clinicians can act on.</p>
   </div>
 </header>
 
@@ -176,9 +177,11 @@ footer div{max-width:1200px;margin:0 auto;padding:18px 24px;font-size:16px;displ
     <div class="row">
       <h2>About</h2>
       <div class="body">
-        <p>Passionate about addiction medicine and data science.</p>
-        <p>I got my MS in Biomedical Informatics at the University of Chicago, where I worked in Andrea King’s Clinical Addictions Research Laboratory on alcohol and smoking addiction research. After graduating I stayed on as the lab’s data scientist. There I wrote the Skyn Data Manager, which corrects TAC artifacts and uses machine learning to detect drinking.</p>
+        <p data-t="about.lead">Passionate about addiction medicine and data science.</p>
+        <div data-paras="about.text">
+<p>I got my MS in Biomedical Informatics at the University of Chicago, where I worked in Andrea King’s Clinical Addictions Research Laboratory on alcohol and smoking addiction research. After graduating I stayed on as the lab’s data scientist. There I wrote the Skyn Data Manager, which corrects TAC artifacts and uses machine learning to detect drinking.</p>
         <p>I am getting my PhD in Behavioral and Social Health Sciences at Brown University, focused on addiction prevention and treatment, advised by Rachel Gunn and Jennifer Merrill. I am developing the machine learning pipeline into MAPTAC for outpatient care.</p>
+</div>
       </div>
     </div>
 
@@ -193,19 +196,10 @@ footer div{max-width:1200px;margin:0 auto;padding:18px 24px;font-size:16px;displ
       <h2>Contact</h2>
       <div class="body contact">
         <div>
-          <a class="mail" href="mailto:nathan_didier@brown.edu">nathan_didier@brown.edu</a>
-          <p class="addr">Center for Alcohol and Addiction Studies<br>Brown University · Providence, Rhode Island</p>
+          <a class="mail" data-mail="contact.email" href="mailto:nathan_didier@brown.edu">nathan_didier@brown.edu</a>
+          <p class="addr"><span data-t="contact.center">Center for Alcohol and Addiction Studies</span><br><span data-t="contact.place">Brown University · Providence, Rhode Island</span></p>
         </div>
-        <nav class="links" aria-label="Profiles">
-          <a href="https://scholar.google.com/citations?user=Z4-xF9QAAAAJ">Google Scholar</a>
-          <a href="https://www.linkedin.com/in/nathan-didier-383498112/">LinkedIn</a>
-          <a href="https://github.com/ndidier3/">GitHub</a>
-          <a href="https://orcid.org/0009-0002-0279-9314">ORCID</a>
-          <a href="https://www.researchgate.net/scientific-contributions/Nathan-Didier-2188655918">ResearchGate</a>
-          <a href="https://i4sud.com/people/nathan-didier/">I4SUD profile</a>
-          <a href="https://bss.sph.brown.edu/people/current-doctoral-students">Brown department page</a>
-          <a href="https://sites.brown.edu/pacelab/">PACE Lab</a>
-        </nav>
+        <nav class="links" id="links" aria-label="Profiles"></nav>
       </div>
     </div>
   </div>
@@ -232,10 +226,10 @@ footer div{max-width:1200px;margin:0 auto;padding:18px 24px;font-size:16px;displ
   <div class="wrap">
     <div class="main">
       <p class="eyebrow">Signature project</p>
-      <h2>MAPTAC</h2>
-      <p class="sub">Monitoring and Processing Tool for Alcohol Concentration</p>
-      <p class="lede">A web-based tool that reads wrist-worn biosensor data and flags likely drinking days, accounting for device non-wear and false-positive signals. The goal is to help providers spot lapses sooner and rely less on self-report. Built with fellow Brown PhD student Michael Onu in the 2026 Innovations for Substance Use Disorders (I4SUD) cohort.</p>
-      <ol class="steps">
+      <h2 data-t="project.name">MAPTAC</h2>
+      <p class="sub" data-t="project.full_name">Monitoring and Processing Tool for Alcohol Concentration</p>
+      <p class="lede"><span data-t="project.summary">A web-based tool that reads wrist-worn biosensor data and flags likely drinking days, accounting for device non-wear and false-positive signals.</span> <span data-t="project.details">The goal is to help providers spot lapses sooner and rely less on self-report. Built with fellow Brown PhD student Michael Onu in the 2026 Innovations for Substance Use Disorders (I4SUD) cohort.</span></p>
+      <ol class="steps" data-steps="project.steps">
         <li><b>2021–24</b>Skyn Data Manager at Chicago</li>
         <li><b>2023</b>TAC machine learning paper</li>
         <li><b>2025</b>Non-wear algorithm, <i>Sci. Reports</i></li>
@@ -244,8 +238,8 @@ footer div{max-width:1200px;margin:0 auto;padding:18px 24px;font-size:16px;displ
       </ol>
     </div>
     <div class="stat">
-      <strong>94%</strong>
-      <p>of drinking days detected in an outpatient alcohol use disorder sample</p>
+      <strong data-t="project.stat">94%</strong>
+      <p data-t="project.stat_text">of drinking days detected in an outpatient alcohol use disorder sample</p>
     </div>
   </div>
   <div class="more">
@@ -253,12 +247,12 @@ footer div{max-width:1200px;margin:0 auto;padding:18px 24px;font-size:16px;displ
       <p class="eyebrow">Open code</p>
       <article class="pcard">
         <div>
-          <h3>Non-wear algorithm for the BACtrack Skyn</h3>
-          <p class="sub">Python · CC BY-NC 4.0 · Zenodo, 2025</p>
-          <p>Training code for the random forest model that tells when a Skyn biosensor is off the wrist. In testing it beat every fixed temperature cutoff from 25 to 30 °C, the usual way labs flag non-wear. Released with the <i>Scientific Reports</i> paper.</p>
-          <a href="https://zenodo.org/records/16914785">View the code on Zenodo</a>
+          <h3 data-t="code.title">Non-wear algorithm for the BACtrack Skyn</h3>
+          <p class="sub" data-t="code.details">Python · CC BY-NC 4.0 · Zenodo, 2025</p>
+          <div data-paras="code.text"><p>Training code for the random forest model that tells when a Skyn biosensor is off the wrist. In testing it beat every fixed temperature cutoff from 25 to 30 °C, the usual way labs flag non-wear. Released with the <i>Scientific Reports</i> paper.</p></div>
+          <a data-link="code.url" data-t="code.link_text" href="https://zenodo.org/records/16914785">View the code on Zenodo</a>
         </div>
-        <ul class="facts">
+        <ul class="facts" data-facts="code.facts">
           <li><strong>0.96</strong>sensitivity for non-wear</li>
           <li><strong>0.99</strong>specificity for wear</li>
           <li><strong>1.6 h</strong>daily non-wear found in the field</li>
@@ -277,17 +271,16 @@ footer div{max-width:1200px;margin:0 auto;padding:18px 24px;font-size:16px;displ
   <iframe id="frame" title="Bear Down Run"></iframe>
 </div>
 
-<script src="content.js"></script>
 <script src="designs.js"></script>
 <script>
 {
-const { timeline, pubs } = window.CONTENT;
+const { esc } = window.CONTENT;
 
-
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-document.getElementById('tl').innerHTML = timeline.map(([yr, h, role, note]) =>
-  `<li><p class="yr">${esc(yr)}</p><h3>${esc(h)}</h3><p class="role">${esc(role)}</p><p class="note">${esc(note)}</p></li>`).join('');
+window.CONTENT.onSite(site => {
+  document.getElementById('tl').innerHTML = site.background.map(b =>
+    `<li><p class="yr">${esc(b.years)}</p><h3>${esc(b.place)}</h3><p class="role">${esc(b.role)}</p><p class="note">${esc(b.note)}</p></li>`).join('');
+  document.getElementById('links').innerHTML = site.contact.links.map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join('');
+});
 
 const me = a => esc(a).replace(/\b((?:NA?|Nathan(?: A\.)?) Didier)\b/, '<b>$1</b>');
 // Publications list: opens short, and the button shows every entry with authors
@@ -302,20 +295,15 @@ more.addEventListener('click', () => {
   if (all.classList.contains('short')) more.scrollIntoView({ block: 'center' });
 });
 function renderPubs(list) {
-  document.getElementById('feat').innerHTML = list.filter(p => p.note).sort((a, b) => b.y - a.y).map(p =>
-    `<article><p class="yr">${esc(p.y)} · ${esc(p.tag)}</p><h3>${esc(p.s || p.t.split(':')[0])}</h3><p><i>${esc(p.v.replace(/ [0-9].*$/, ""))}</i>. ${esc(p.note)}</p><a href="${esc(p.u)}">Read the paper</a></article>`).join('');
+  document.getElementById('feat').innerHTML = list.filter(p => p.note).map(p =>
+    `<article><p class="yr">${esc(p.y)}${p.tag ? ' · ' + esc(p.tag) : ''}</p><h3>${esc(p.s || p.t.split(':')[0])}</h3><p><i>${esc((p.v || '').replace(/ [0-9].*$/, ""))}</i>. ${esc(p.note)}</p>${p.u ? `<a href="${esc(p.u)}">Read the paper</a>` : ''}</article>`).join('');
   document.getElementById('all').innerHTML = list.map(p =>
     `<li><span>${esc(p.y)}</span><div>${p.u ? `<a href="${esc(p.u)}">${esc(p.t)}</a>` : `<p class="t">${esc(p.t)}</p>`}${p.a ? `<p class="au">${me(p.a)}</p>` : ''}<p><i>${esc(p.v || '')}</i>${p.abs ? ' · Conference abstract' : ''}</p></div></li>`).join('');
   const arts = list.filter(p => !p.abs).length;
   document.getElementById('count').textContent = `${list.length} items · ${arts} articles, ${list.length - arts} abstracts`;
   label();
 }
-// The list below is a fallback; data/publications.json is updated weekly from ORCID and OpenAlex.
-renderPubs(pubs);
-fetch('data/publications.json', { cache: 'no-cache' })
-  .then(r => r.ok ? r.json() : Promise.reject())
-  .then(list => { if (Array.isArray(list) && list.length) renderPubs(list); })
-  .catch(() => {});
+window.CONTENT.onPubs(renderPubs);
 
 // Tabs, routed on the hash so each section can be linked
 const views = ['about', 'publications', 'projects'];

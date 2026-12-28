@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="content.js"></script>
 <title>Nathan A. Didier</title>
 <meta name="description" content="Nathan A. Didier is a PhD student in Behavioral and Social Health Sciences at Brown University who turns wearable alcohol biosensor data into information researchers and clinicians can act on.">
 <link rel="canonical" href="https://nathanadidier.com/">
@@ -146,12 +147,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
   <div class="wrap">
     <div class="top">
       <span class="mono"><b>●</b> Brown University · Providence, RI</span>
-      <a class="mono" href="mailto:nathan_didier@brown.edu" style="text-decoration:none">nathan_didier@brown.edu</a>
+      <a class="mono" data-mail="contact.email" href="mailto:nathan_didier@brown.edu" style="text-decoration:none">nathan_didier@brown.edu</a>
     </div>
     <p class="who">Nathan A<button class="dot" type="button" aria-label="Play a hidden game">.</button> Didier</p>
     <h1>Signal from <span class="nb">noise<button class="dot" type="button" aria-label="Play a hidden game">.</button></span></h1>
     <div class="sub">
-      <p>Turning wearable alcohol biosensor data into information researchers and clinicians can act on.</p>
+      <p data-t="tagline">Turning wearable alcohol biosensor data into information researchers and clinicians can act on.</p>
       <span class="mono">PhD student<br>Behavioral and Social Health Sciences</span>
     </div>
   </div>
@@ -176,9 +177,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
   <div class="g">
     <div class="h"><span class="mono">01 / About</span></div>
     <div class="b">
-      <p class="lead">Passionate about addiction medicine and data science.</p>
-      <p class="soft">I got my MS in Biomedical Informatics at the University of Chicago, where I worked in Andrea King’s Clinical Addictions Research Laboratory on alcohol and smoking addiction research. After graduating I stayed on as the lab’s data scientist. There I wrote the Skyn Data Manager, which corrects TAC artifacts and uses machine learning to detect drinking.</p>
-      <p class="soft">I am getting my PhD in Behavioral and Social Health Sciences at Brown University, focused on addiction prevention and treatment, advised by Rachel Gunn and Jennifer Merrill. I am developing the machine learning pipeline into MAPTAC for outpatient care.</p>
+      <p class="lead" data-t="about.lead">Passionate about addiction medicine and data science.</p>
+      <div data-paras="about.text" data-class="soft">
+        <p class="soft">I got my MS in Biomedical Informatics at the University of Chicago, where I worked in Andrea King’s Clinical Addictions Research Laboratory on alcohol and smoking addiction research. After graduating I stayed on as the lab’s data scientist. There I wrote the Skyn Data Manager, which corrects TAC artifacts and uses machine learning to detect drinking.</p>
+        <p class="soft">I am getting my PhD in Behavioral and Social Health Sciences at Brown University, focused on addiction prevention and treatment, advised by Rachel Gunn and Jennifer Merrill. I am developing the machine learning pipeline into MAPTAC for outpatient care.</p>
+      </div>
     </div>
   </div>
   <div class="g">
@@ -188,8 +191,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
   <div class="g">
     <div class="h"><span class="mono">Contact</span><h2>Say hello.</h2></div>
     <div class="b">
-      <a class="mail" href="mailto:nathan_didier@brown.edu">nathan_didier@brown.edu</a>
-      <p class="soft" style="margin-top:8px">Center for Alcohol and Addiction Studies · Brown University · Providence, Rhode Island</p>
+      <a class="mail" data-mail="contact.email" href="mailto:nathan_didier@brown.edu">nathan_didier@brown.edu</a>
+      <p class="soft" style="margin-top:8px"><span data-t="contact.center">Center for Alcohol and Addiction Studies</span> · <span data-t="contact.place">Brown University · Providence, Rhode Island</span></p>
       <ul class="links" id="links"></ul>
     </div>
   </div>
@@ -208,16 +211,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <section id="v-projects" aria-label="Projects" hidden>
   <span class="mono">03 / Signature project</span>
   <div class="proj-top">
-    <div class="n"><h2>MAPTAC</h2><p class="mono" style="margin-top:16px">Monitoring and Processing Tool for Alcohol Concentration</p></div>
-    <div class="stat"><strong>94%</strong><p>of drinking days detected in an outpatient alcohol use disorder sample</p></div>
+    <div class="n"><h2 data-t="project.name">MAPTAC</h2><p class="mono" style="margin-top:16px" data-t="project.full_name">Monitoring and Processing Tool for Alcohol Concentration</p></div>
+    <div class="stat"><strong data-t="project.stat">94%</strong><p data-t="project.stat_text">of drinking days detected in an outpatient alcohol use disorder sample</p></div>
   </div>
   <div class="g" style="margin-top:48px">
     <div class="b" style="grid-column:1/span 8">
-      <p class="lead">A web-based tool that reads wrist-worn biosensor data and flags likely drinking days, accounting for device non-wear and false-positive signals.</p>
-      <p class="soft">The goal is to help providers spot lapses sooner and rely less on self-report. Built with fellow Brown PhD student Michael Onu in the 2026 Innovations for Substance Use Disorders (I4SUD) cohort.</p>
+      <p class="lead" data-t="project.summary">A web-based tool that reads wrist-worn biosensor data and flags likely drinking days, accounting for device non-wear and false-positive signals.</p>
+      <p class="soft" data-t="project.details">The goal is to help providers spot lapses sooner and rely less on self-report. Built with fellow Brown PhD student Michael Onu in the 2026 Innovations for Substance Use Disorders (I4SUD) cohort.</p>
     </div>
   </div>
-  <ol class="track">
+  <ol class="track" data-steps="project.steps">
     <li><b>2021–24</b>Skyn Data Manager at Chicago</li>
     <li><b>2023</b>TAC machine learning paper</li>
     <li><b>2025</b>Non-wear algorithm, <i>Sci. Reports</i></li>
@@ -226,12 +229,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
   </ol>
   <article class="codecard">
     <div>
-      <span class="mono">Open code · Python · CC BY-NC 4.0 · Zenodo, 2025</span>
-      <h3>Non-wear algorithm for the BACtrack Skyn</h3>
-      <p>Training code for the random forest model that tells when a Skyn biosensor is off the wrist. In testing it beat every fixed temperature cutoff from 25 to 30 °C, the usual way labs flag non-wear. Released with the <i>Scientific Reports</i> paper.</p>
-      <a href="https://zenodo.org/records/16914785">View the code on Zenodo ↗</a>
+      <span class="mono">Open code · <span data-t="code.details">Python · CC BY-NC 4.0 · Zenodo, 2025</span></span>
+      <h3 data-t="code.title">Non-wear algorithm for the BACtrack Skyn</h3>
+      <div data-paras="code.text"><p>Training code for the random forest model that tells when a Skyn biosensor is off the wrist. In testing it beat every fixed temperature cutoff from 25 to 30 °C, the usual way labs flag non-wear. Released with the <i>Scientific Reports</i> paper.</p></div>
+      <a data-link="code.url" href="https://zenodo.org/records/16914785"><span data-t="code.link_text">View the code on Zenodo</span> ↗</a>
     </div>
-    <ul>
+    <ul data-facts="code.facts">
       <li><strong>0.96</strong>sensitivity for non-wear</li>
       <li><strong>0.99</strong>specificity for wear</li>
       <li><strong>1.6 h</strong>daily non-wear found in the field</li>
@@ -241,15 +244,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 </main>
 <footer><div class="wrap mono"><span>© 2026 Nathan A. Didier</span><nav id="designs" aria-label="Site design"></nav></div></footer>
 
-<script src="content.js"></script>
 <script src="designs.js"></script>
 <script src="modern.js"></script>
 <script>
 {
 const S = window.SITE, esc = S.esc;
-document.getElementById('tl').innerHTML = S.timeline.map(([yr, h, r, n]) =>
-  `<li><span class="mono">${esc(yr)}</span><div><h3>${esc(h)}</h3><p class="r">${esc(r)}</p><p class="n">${esc(n)}</p></div></li>`).join('');
-document.getElementById('links').innerHTML = S.links.map(([t, u]) => `<li><a href="${esc(u)}">${esc(t)}</a></li>`).join('');
+window.CONTENT.onSite(site => {
+  document.getElementById('tl').innerHTML = site.background.map(b =>
+    `<li><span class="mono">${esc(b.years)}</span><div><h3>${esc(b.place)}</h3><p class="r">${esc(b.role)}</p><p class="n">${esc(b.note)}</p></div></li>`).join('');
+  document.getElementById('links').innerHTML = site.contact.links.map(l => `<li><a href="${esc(l.url)}">${esc(l.label)}</a></li>`).join('');
+});
 // Publications list: opens short, and the button shows every entry with authors
 const all = document.getElementById('all'), more = document.getElementById('more');
 function label() {
@@ -261,9 +265,9 @@ more.addEventListener('click', () => {
   all.classList.toggle('short'); label();
   if (all.classList.contains('short')) more.scrollIntoView({ block: 'center' });
 });
-S.loadPubs(list => {
-  document.getElementById('feat').innerHTML = list.filter(p => p.note).sort((a, b) => b.y - a.y).map(p =>
-    `<article><span class="mono"><b>${esc(p.y)}</b> · ${esc(p.tag)}</span><h3>${esc(S.short(p))}</h3><p><i>${esc(S.journal(p))}</i>. ${esc(p.note)}</p><a href="${esc(p.u)}">Read the paper ↗</a></article>`).join('');
+window.CONTENT.onPubs(list => {
+  document.getElementById('feat').innerHTML = list.filter(p => p.note).map(p =>
+    `<article><span class="mono"><b>${esc(p.y)}</b>${p.tag ? ' · ' + esc(p.tag) : ''}</span><h3>${esc(S.short(p))}</h3><p><i>${esc(S.journal(p))}</i>. ${esc(p.note)}</p>${p.u ? `<a href="${esc(p.u)}">Read the paper ↗</a>` : ''}</article>`).join('');
   document.getElementById('all').innerHTML = list.map(p =>
     `<li><span class="mono">${esc(p.y)}</span><div><p class="ti">${p.u ? `<a href="${esc(p.u)}">${esc(p.t)}</a>` : esc(p.t)}</p>${p.a ? `<p class="au">${S.me(p.a)}</p>` : ''}<p><i>${esc(p.v)}</i></p></div><span class="mono k${p.abs ? ' abs' : ''}">${p.abs ? 'Abstract' : 'Article'}</span></li>`).join('');
   const arts = list.filter(p => !p.abs).length;
